@@ -23,8 +23,8 @@ wrote.** Instead of scrolling reviews, you see the aspects people actually discu
 
 ## Tech stack
 
-Next.js 16 (App Router) · SQLite (better-sqlite3) · Llama 3.1 8B via Groq
-(OpenAI-compatible) · local embeddings via `@huggingface/transformers`
+Next.js 16 (App Router) · SQLite (better-sqlite3) · gpt-oss-120b via Groq
+(OpenAI-compatible; Llama 3.1 8B until Dec 2026, when Groq retired it) · local embeddings via `@huggingface/transformers`
 (all-MiniLM-L6-v2). Everything lives in one SQLite file; no external database.
 
 ## Architecture
@@ -154,12 +154,96 @@ changing **three env vars only** — no code changes:
 # Groq (default)
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_API_KEY=gsk_...
-LLM_MODEL=llama-3.1-8b-instant
+LLM_MODEL=openai/gpt-oss-120b
+LLM_REASONING_EFFORT=low     # gpt-oss only; reasoning tokens count against max_tokens
 
 # e.g. Together, OpenAI, or local Ollama (http://localhost:11434/v1)
 ```
 
 Embeddings always run locally (`@huggingface/transformers`), so they need no API key.
+
+## Agent interfaces (MCP and A2A)
+
+Sift also runs as an agent other AI clients can call. It is v0 of ReviewAgent in
+ACE (Agentic Commerce Engine). The contract follows the ACE rule: **if the caller
+needs Sift to reason, it sends an A2A message; if it only needs data, it calls an
+MCP tool.** Running a full agent loop to fetch a star count wastes tokens and time.
+
+| Surface | Where | What it serves |
+| --- | --- | --- |
+| MCP, streamable HTTP | `POST /mcp` | `get_star_breakdown`, `review_evidence`, `get_summary` |
+| MCP, stdio | `npm run mcp:stdio` | The same three tools, for Claude Desktop |
+| A2A agent card | `GET /.well-known/agent-card.json` | One skill, `answer_question` |
+| A2A JSON-RPC | `POST /a2a` | `SendMessage` for `answer_question` |
+
+All three MCP tools are read-only, and two of them make no model call at all:
+
+- `get_star_breakdown` counts reviews per star in SQLite. Language models invent
+  plausible star distributions (see [the explainer](docs/star-breakdown-explainer.md)),
+  so this number never comes from a model.
+- `review_evidence` ranks reviews for an aspect ("fit", "noise") with local
+  embeddings. Retrieval only, no generation.
+- `get_summary` returns the pre-generated summary, with the star breakdown
+  recomputed from the database and a `quote_verbatim` flag on every quote. Today
+  47 of 49 quotes appear word for word in a stored review; the 2 that don't were
+  rewritten by the model, and the flag says so instead of hiding it.
+
+Versions: MCP spec 2026-07-28 (`@modelcontextprotocol/server` v2, which also
+serves 2025-era clients) and A2A 1.0 (`SendMessage`, `A2A-Version: 1.0`).
+
+### Add Sift to Claude Desktop
+
+Clone the repo, run `npm install`, then add this to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "sift": {
+      "command": "npm",
+      "args": ["run", "--silent", "--prefix", "/path/to/sift-mvp", "mcp:stdio"]
+    }
+  }
+}
+```
+
+Then ask Claude: "Use Sift to get the star breakdown for B09B9VR2RK."
+
+### Call it over HTTP
+
+```bash
+# Agent card (public)
+curl -s https://<host>/.well-known/agent-card.json
+
+# A2A: ask a question
+curl -s https://<host>/a2a \
+  -H 'content-type: application/json' -H 'A2A-Version: 1.0' -H "x-api-key: $SIFT_API_KEY" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"m1","role":"ROLE_USER","parts":[{"data":{"asin":"B09B9VR2RK","question":"Is it loud?"}}]}}}'
+```
+
+Every response carries a W3C `traceparent` header. Send one in and the trace ID is
+kept, so a multi-agent caller can follow one request across hops.
+
+### What v0 does not do
+
+Declared on purpose, so nobody has to guess:
+
+- **No writes.** Every tool and skill is read-only, so auth is a static API key
+  (`SIFT_API_KEY`). No OAuth until there are user-scoped writes.
+- **No streaming or long-running tasks.** The card says `streaming: false`.
+  `SendMessage` returns a Message, not a Task.
+- **No grounding scores yet.** `grounding_score` is `null` on every piece of
+  evidence until the Jev grounding check is wired in. A null beats a made-up number.
+- **No `hedging_level` yet.** Also `null`, for the same reason.
+- **No signed agent card.** A stretch goal in ACE ADR-001.
+- **One agent, not the multi-agent harness.** That's the rest of ACE.
+
+### The contract is tested
+
+`lib/contracts.ts` defines every schema once. The MCP tool definitions and the
+agent card are generated from it, and `npm run contract:check` (run in CI)
+compares what the server actually advertises with `contracts/snapshot.json`.
+Any change to a tool or the card fails the build until `CONTRACT_VERSION` is
+bumped and the snapshot is regenerated with `npm run contract:update`.
 
 ## Deploy (Railway)
 

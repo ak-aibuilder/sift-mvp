@@ -7,7 +7,18 @@
 import OpenAI from 'openai';
 
 const DEFAULT_BASE_URL = 'https://api.groq.com/openai/v1';
-const DEFAULT_MODEL = 'llama-3.1-8b-instant';
+// Decision (Dec 2026): default to gpt-oss-120b. Groq retired the Llama 3.1 8B
+// model this app shipped with, and gpt-oss-120b is the open model the ACE
+// platform standardizes on.
+const DEFAULT_MODEL = 'openai/gpt-oss-120b';
+
+// gpt-oss is a reasoning model: its hidden reasoning tokens count against
+// max_tokens. Keep effort low for summaries and grounded Q&A, and leave room
+// for the reasoning on top of the answer budget.
+const REASONING_HEADROOM = 1024;
+function isReasoningModel(model: string): boolean {
+  return /gpt-oss/i.test(model);
+}
 
 // Read env LAZILY (at call time, not module-load): ESM hoists imports, so a
 // script's top-level process.loadEnvFile() runs AFTER this module is evaluated.
@@ -54,13 +65,24 @@ export async function chat(
   messages: ChatMessage[],
   opts: ChatOptions = {}
 ): Promise<ChatResult> {
-  const res = await getLlm().chat.completions.create({
-    model: opts.model || getModel(),
+  const model = opts.model || getModel();
+  const reasoning = isReasoningModel(model);
+  const isGroq = (process.env.LLM_BASE_URL || DEFAULT_BASE_URL).includes('groq.com');
+  const params = {
+    model,
     messages,
     temperature: opts.temperature ?? 0.2,
-    ...(opts.maxTokens ? { max_tokens: opts.maxTokens } : {}),
-    ...(opts.jsonMode ? { response_format: { type: 'json_object' } } : {}),
-  });
+    ...(opts.maxTokens
+      ? { max_tokens: opts.maxTokens + (reasoning ? REASONING_HEADROOM : 0) }
+      : {}),
+    ...(opts.jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
+    ...(reasoning ? { reasoning_effort: process.env.LLM_REASONING_EFFORT || 'low' } : {}),
+    // Groq-only flag: keep the reasoning text out of message.content.
+    ...(reasoning && isGroq ? { include_reasoning: false } : {}),
+  };
+  const res = await getLlm().chat.completions.create(
+    params as OpenAI.Chat.ChatCompletionCreateParamsNonStreaming
+  );
 
   const choice = res.choices[0];
   return {

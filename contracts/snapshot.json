@@ -1,0 +1,410 @@
+{
+  "agent_card": {
+    "capabilities": {
+      "extendedAgentCard": false,
+      "pushNotifications": false,
+      "streaming": false
+    },
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "description": "Sift review agent (ACE ReviewAgent v0). Answers shopper questions from customer reviews with cited evidence. Read-only. MCP tools at /mcp.",
+    "documentationUrl": "https://github.com/ak-aibuilder/sift-mvp#agent-interfaces-mcp-and-a2a",
+    "name": "sift-review-agent",
+    "provider": {
+      "organization": "AK (ak-aibuilder)",
+      "url": "https://github.com/ak-aibuilder/sift-mvp"
+    },
+    "securityRequirements": [
+      {
+        "schemes": {
+          "apiKey": {}
+        }
+      }
+    ],
+    "securitySchemes": {
+      "apiKey": {
+        "apiKeySecurityScheme": {
+          "description": "Static API key for read-only access.",
+          "location": "header",
+          "name": "x-api-key"
+        }
+      }
+    },
+    "skills": [
+      {
+        "description": "Answers a shopper question about one product using only its customer reviews. Returns the answer plus the cited reviews as evidence. Reviewer counts come from retrieved reviews, never from the model. Input schema: {\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"asin\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Amazon ASIN (e.g. \\\"B08B81KHK3\\\"). Sift's own \\\"<category>-<ASIN>\\\" ids also work.\"},\"question\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"asin\",\"question\"],\"additionalProperties\":false}",
+        "examples": [
+          "Does the IPL hair remover hurt on sensitive skin?",
+          "{\"asin\": \"B09B9VR2RK\", \"question\": \"Is the water flosser loud?\"}"
+        ],
+        "id": "answer_question",
+        "inputModes": [
+          "text/plain",
+          "application/json"
+        ],
+        "name": "Answer a question from reviews",
+        "outputModes": [
+          "text/plain",
+          "application/json"
+        ],
+        "tags": [
+          "reviews",
+          "grounded-qa",
+          "commerce"
+        ]
+      }
+    ],
+    "supportedInterfaces": [
+      {
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0",
+        "url": "https://sift.example/a2a"
+      }
+    ],
+    "version": "0.1.0"
+  },
+  "contract_version": "0.1.0",
+  "mcp_protocol_version": "2026-07-28",
+  "mcp_tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Exact count of reviews per star rating for one product, computed from the database. No model involved.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "asin": {
+            "description": "Amazon ASIN (e.g. \"B08B81KHK3\"). Sift's own \"<category>-<ASIN>\" ids also work.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "type": "object"
+      },
+      "name": "get_star_breakdown",
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "asin": {
+            "type": "string"
+          },
+          "counts": {
+            "additionalProperties": false,
+            "properties": {
+              "1": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "2": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "3": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "4": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "5": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "type": "object"
+          },
+          "total_reviews": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asin",
+          "counts",
+          "total_reviews"
+        ],
+        "type": "object"
+      },
+      "title": "Star breakdown"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Top reviews for one product ranked by relevance to an aspect (for example \"fit\" or \"battery life\"). Embedding search only, no generation.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "asin": {
+            "description": "Amazon ASIN (e.g. \"B08B81KHK3\"). Sift's own \"<category>-<ASIN>\" ids also work.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "aspect": {
+            "description": "What the caller wants evidence about",
+            "minLength": 1,
+            "type": "string"
+          },
+          "k": {
+            "default": 5,
+            "description": "Number of reviews, max 10",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asin",
+          "aspect"
+        ],
+        "type": "object"
+      },
+      "name": "review_evidence",
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "asin": {
+            "type": "string"
+          },
+          "aspect": {
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "grounding_score": {
+                      "anyOf": [
+                        {
+                          "maximum": 1,
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Jev grounding score. Always null in v0: not wired in yet."
+                    },
+                    "quote": {
+                      "description": "Verbatim review text",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ref": {
+                      "description": "review_id",
+                      "type": "string"
+                    },
+                    "source": {
+                      "const": "review",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "ref",
+                    "quote",
+                    "grounding_score"
+                  ],
+                  "type": "object"
+                },
+                "rating": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                "relevance_score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "evidence",
+                "rating",
+                "relevance_score"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "reviews_searched": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asin",
+          "aspect",
+          "reviews_searched",
+          "results"
+        ],
+        "type": "object"
+      },
+      "title": "Review evidence"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Pre-generated review summary for one product: sentiment, star breakdown (recomputed from the database), aspects with quotes. quote_verbatim says whether each quote appears word for word in a stored review.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "asin": {
+            "description": "Amazon ASIN (e.g. \"B08B81KHK3\"). Sift's own \"<category>-<ASIN>\" ids also work.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "type": "object"
+      },
+      "name": "get_summary",
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "asin": {
+            "type": "string"
+          },
+          "aspects": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "mention_count": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "quote_verbatim": {
+                  "type": "boolean"
+                },
+                "sentiment": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "sentiment",
+                "mention_count",
+                "quote",
+                "quote_verbatim"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "model_used": {
+            "type": "string"
+          },
+          "overall_sentiment": {
+            "type": "string"
+          },
+          "prose_summary": {
+            "type": "string"
+          },
+          "star_breakdown": {
+            "additionalProperties": false,
+            "properties": {
+              "1": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "2": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "3": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "4": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "5": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "asin",
+          "overall_sentiment",
+          "star_breakdown",
+          "aspects",
+          "prose_summary",
+          "model_used",
+          "generated_at"
+        ],
+        "type": "object"
+      },
+      "title": "Review summary"
+    }
+  ]
+}
