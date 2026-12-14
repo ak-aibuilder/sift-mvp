@@ -5,11 +5,10 @@
 // Decision: summaries are pre-baked at build time; the app never summarizes at
 // request time — only RAG Q&A makes live LLM calls.
 
-try {
-  process.loadEnvFile('.env.local');
-} catch {
-  /* defaults apply */
-}
+import { loadLocalEnv } from './load-env';
+
+// Load .env.local if present; a missing file means defaults apply.
+loadLocalEnv();
 
 import {
   getAllProducts,

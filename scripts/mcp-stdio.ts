@@ -3,11 +3,10 @@
 //
 // stdout carries the protocol, so nothing else may print there. Logs go to stderr.
 
-try {
-  process.loadEnvFile('.env.local');
-} catch {
-  /* defaults apply */
-}
+import { loadLocalEnv } from './load-env';
+
+// Load .env.local if present; a missing file means defaults apply.
+loadLocalEnv();
 console.log = (...args: unknown[]) => console.error(...args);
 
 import { serveStdio } from '@modelcontextprotocol/server/stdio';

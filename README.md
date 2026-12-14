@@ -115,7 +115,7 @@ Components reading SQLite directly.
 
 ## Run it locally
 
-**Prerequisites:** Node 20+ and a Groq API key (free at
+**Prerequisites:** Node 20.12+ and a Groq API key (free at
 [console.groq.com](https://console.groq.com/keys)).
 
 ```bash

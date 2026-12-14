@@ -9,12 +9,10 @@ import {
   type Category,
 } from '../lib/db';
 
-// Load .env.local if present (for DATABASE_PATH); harmless if absent.
-try {
-  process.loadEnvFile('.env.local');
-} catch {
-  /* no .env.local — defaults apply */
-}
+import { loadLocalEnv } from './load-env';
+
+// Load .env.local if present; a missing file means defaults apply.
+loadLocalEnv();
 
 const DATA_PATH = process.env.REVIEWS_JSON || './data/reviews.json';
 
