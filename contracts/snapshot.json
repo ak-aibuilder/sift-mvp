@@ -25,7 +25,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Jev grounding score. Always null in v0: not wired in yet."
+                "description": "Grounding score. Always null in v0: not wired in yet."
               },
               "quote": {
                 "description": "Verbatim review text",
@@ -87,7 +87,7 @@
       "text/plain",
       "application/json"
     ],
-    "description": "Sift review agent (ACE ReviewAgent v0). Answers shopper questions from customer reviews with cited evidence. Read-only. MCP tools at /mcp.",
+    "description": "Sift review agent (v0). Answers shopper questions from customer reviews with cited evidence. Read-only. MCP tools at /mcp.",
     "documentationUrl": "https://github.com/ak-aibuilder/sift-mvp#agent-interfaces-mcp-and-a2a",
     "name": "sift-review-agent",
     "provider": {
@@ -293,7 +293,7 @@
                           "type": "null"
                         }
                       ],
-                      "description": "Jev grounding score. Always null in v0: not wired in yet."
+                      "description": "Grounding score. Always null in v0: not wired in yet."
                     },
                     "quote": {
                       "description": "Verbatim review text",

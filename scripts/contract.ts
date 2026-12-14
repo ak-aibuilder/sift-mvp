@@ -1,4 +1,4 @@
-// Contract snapshot check (ACE ADR-001: a contract drift fails the build).
+// Contract snapshot check: a contract drift fails the build.
 //
 // Dumps what this agent actually advertises (the MCP tools/list response, served
 // in-process over the real HTTP handler, plus the A2A agent card) and compares it

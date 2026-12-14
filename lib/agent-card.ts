@@ -16,7 +16,7 @@ export function buildAgentCard(baseUrl: string): Record<string, unknown> {
   const card = {
     name: AGENT_NAME,
     description:
-      'Sift review agent (ACE ReviewAgent v0). Answers shopper questions from customer reviews with cited evidence. Read-only. MCP tools at /mcp.',
+      'Sift review agent (v0). Answers shopper questions from customer reviews with cited evidence. Read-only. MCP tools at /mcp.',
     supportedInterfaces: [
       { url: `${baseUrl}/a2a`, protocolBinding: 'JSONRPC', protocolVersion: A2A_PROTOCOL_VERSION },
     ],

@@ -5,8 +5,6 @@
 // in contracts/snapshot.json. CI fails when the generated contract drifts from
 // the snapshot, so a contract change has to be deliberate (bump CONTRACT_VERSION,
 // run `npm run contract:update`, commit both).
-//
-// Mirrors the ReviewAgent section of ace-spec/specs/contracts.md.
 
 import { z } from 'zod';
 
@@ -27,7 +25,7 @@ const evidence = z.object({
     .min(0)
     .max(1)
     .nullable()
-    .describe('Jev grounding score. Always null in v0: not wired in yet.'),
+    .describe('Grounding score. Always null in v0: not wired in yet.'),
 });
 
 const starCounts = z.object({

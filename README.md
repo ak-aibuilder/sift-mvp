@@ -164,10 +164,10 @@ Embeddings always run locally (`@huggingface/transformers`), so they need no API
 
 ## Agent interfaces (MCP and A2A)
 
-Sift also runs as an agent other AI clients can call. It is v0 of ReviewAgent in
-ACE (Agentic Commerce Engine). The contract follows the ACE rule: **if the caller
-needs Sift to reason, it sends an A2A message; if it only needs data, it calls an
-MCP tool.** Running a full agent loop to fetch a star count wastes tokens and time.
+Sift also runs as an agent other AI clients can call. The contract follows one
+rule: **if the caller needs Sift to reason, it sends an A2A message; if it only
+needs data, it calls an MCP tool.** Running a full agent loop to fetch a star
+count wastes tokens and time.
 
 | Surface | Where | What it serves |
 | --- | --- | --- |
@@ -232,10 +232,9 @@ Declared on purpose, so nobody has to guess:
 - **No streaming or long-running tasks.** The card says `streaming: false`.
   `SendMessage` returns a Message, not a Task.
 - **No grounding scores yet.** `grounding_score` is `null` on every piece of
-  evidence until the Jev grounding check is wired in. A null beats a made-up number.
+  evidence until a grounding check is wired in. A null beats a made-up number.
 - **No `hedging_level` yet.** Also `null`, for the same reason.
-- **No signed agent card.** A stretch goal in ACE ADR-001.
-- **One agent, not the multi-agent harness.** That's the rest of ACE.
+- **No signed agent card.** Possible later.
 
 ### The contract is tested
 

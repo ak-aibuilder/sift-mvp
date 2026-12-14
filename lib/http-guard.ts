@@ -1,9 +1,9 @@
 // API key check and W3C trace context for the MCP and A2A endpoints.
 //
 // Decision: a static API key is enough for v0 because every tool and skill is
-// read-only. No OAuth until there are user-scoped writes (ACE ADR-006).
+// read-only. No OAuth until there are user-scoped writes.
 // Decision: read an incoming traceparent, or start a new trace, and echo it back.
-// Langfuse is not wired here; this only keeps the hook the ACE platform needs.
+// No tracing backend is wired here; this keeps the hook so callers can join traces.
 
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 

@@ -8,8 +8,8 @@ import OpenAI from 'openai';
 
 const DEFAULT_BASE_URL = 'https://api.groq.com/openai/v1';
 // Decision (Dec 2026): default to gpt-oss-120b. Groq retired the Llama 3.1 8B
-// model this app shipped with, and gpt-oss-120b is the open model the ACE
-// platform standardizes on.
+// model this app shipped with, and gpt-oss-120b is a cheap, fast open model on
+// Groq that handles summaries and grounded Q&A.
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 
 // gpt-oss is a reasoning model: its hidden reasoning tokens count against

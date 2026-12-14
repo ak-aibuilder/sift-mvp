@@ -1,4 +1,4 @@
-// Shared ReviewAgent logic behind the web routes, the MCP tools and the A2A skill.
+// Shared review-agent logic behind the web routes, the MCP tools and the A2A skill.
 //
 // Decision: one implementation, three surfaces. The /api routes, the MCP server
 // and the A2A endpoint all call these functions, so the agent can't give a
@@ -28,7 +28,7 @@ export class AgentError extends Error {
   }
 }
 
-// Sift stores ids as "<category>-<ASIN>". The ACE contracts key everything by
+// Sift stores ids as "<category>-<ASIN>". The public contract keys everything by
 // ASIN, so accept either form.
 export function resolveProduct(asinOrId: string): Product {
   const key = asinOrId.trim();
@@ -81,7 +81,7 @@ export async function retrieve(productId: string, query: string, k: number): Pro
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function toEvidence(r: Review) {
-  // grounding_score stays null until Jev grounding is wired in (ACE ADR-003).
+  // grounding_score stays null until a grounding check is wired in.
   // A null with a documented reason beats a made-up number.
   return { source: 'review' as const, ref: r.id, quote: r.body, grounding_score: null };
 }
@@ -216,7 +216,7 @@ export async function answerQuestion(asinOrId: string, question: string, caller:
     asin: asinOf(p),
     answer: parsed.answer ?? '',
     cited_reviews: cited.map((n) => toEvidence(ranked[n - 1].review)),
-    // Not computed yet; the ACE ReviewAgent derives it from evidence counts.
+    // Not computed yet; a later version will derive it from evidence counts.
     hedging_level: null,
     sources: ranked.map((r) => ({
       review_id: r.review.id,

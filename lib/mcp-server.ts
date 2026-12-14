@@ -1,4 +1,4 @@
-// MCP server for Sift (ReviewAgent v0): three read-only tools.
+// MCP server for Sift (review agent v0): three read-only tools.
 //
 // Decision: one factory serves both transports. stdio (scripts/mcp-stdio.ts) is
 // for adding Sift to Claude Desktop locally; streamable HTTP (app/mcp/route.ts)
