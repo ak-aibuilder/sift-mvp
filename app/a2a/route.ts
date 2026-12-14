@@ -66,7 +66,13 @@ export async function POST(req: Request): Promise<Response> {
   if (body.params != null && (typeof body.params !== 'object' || Array.isArray(body.params))) {
     return withTrace(rpcError(id, -32602, 'params must be an object'), trace);
   }
-  const request = SendMessageRequest.fromJSON(body.params ?? {});
+  // The SDK decoder throws on malformed shapes (e.g. a null part), so treat that as bad params.
+  let request: SendMessageRequest;
+  try {
+    request = SendMessageRequest.fromJSON(body.params ?? {});
+  } catch {
+    return withTrace(rpcError(id, -32602, 'params.message is not a valid A2A Message'), trace);
+  }
   const msg = request.message;
   if (!msg) return withTrace(rpcError(id, -32602, 'params.message is required'), trace);
   const input = readInput(msg);
