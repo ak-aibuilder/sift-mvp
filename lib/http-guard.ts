@@ -29,6 +29,45 @@ export function checkApiKey(req: Request): Response | null {
   return Response.json({ error: `Missing or invalid ${API_KEY_HEADER} header.` }, { status: 401 });
 }
 
+// Decision: a fixed-window limit per API key, kept in memory. Agent calls share
+// this process's embedding, ranking and LLM capacity with shoppers, so a burst
+// from one integration must not starve the web app. In-memory is enough for the
+// single Railway instance v0 runs on; move it to shared storage if Sift scales out.
+const RATE_WINDOW_MS = 60_000;
+const windows = new Map<string, { start: number; count: number }>();
+
+export function agentRateLimit(): number {
+  const n = Number(process.env.SIFT_AGENT_RATE_LIMIT ?? 60);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 60;
+}
+
+// Returns a 429 when this caller has used up its requests for the current minute.
+export function checkRateLimit(req: Request, now = Date.now()): Response | null {
+  const key = req.headers.get(API_KEY_HEADER) || 'anonymous';
+  const limit = agentRateLimit();
+  let w = windows.get(key);
+  if (!w || now - w.start >= RATE_WINDOW_MS) {
+    // Drop expired windows so unknown header values (possible in open dev mode) can't grow the map.
+    if (windows.size > 1000) {
+      for (const [k, v] of windows) if (now - v.start >= RATE_WINDOW_MS) windows.delete(k);
+    }
+    w = { start: now, count: 0 };
+    windows.set(key, w);
+  }
+  w.count += 1;
+  if (w.count <= limit) return null;
+  const retryAfter = Math.max(1, Math.ceil((w.start + RATE_WINDOW_MS - now) / 1000));
+  return Response.json(
+    { error: `Rate limit exceeded: ${limit} requests per minute per API key.` },
+    { status: 429, headers: { 'retry-after': String(retryAfter) } }
+  );
+}
+
+// API key first, then the per-key rate limit. Both agent routes call this.
+export function guardAgentRequest(req: Request): Response | null {
+  return checkApiKey(req) ?? checkRateLimit(req);
+}
+
 const TRACEPARENT = /^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/;
 
 // Returns the traceparent for this hop: same trace id, new span id.

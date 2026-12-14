@@ -2,7 +2,7 @@
 // automatic fallback for 2025-era clients). Same server factory as stdio.
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { createSiftMcpServer } from '@/lib/mcp-server';
-import { checkApiKey, traceparentFor, withTrace } from '@/lib/http-guard';
+import { guardAgentRequest, traceparentFor, withTrace } from '@/lib/http-guard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ const handler = createMcpHandler(() => createSiftMcpServer());
 
 async function serve(req: Request): Promise<Response> {
   const trace = traceparentFor(req);
-  const denied = checkApiKey(req);
+  const denied = guardAgentRequest(req);
   if (denied) return withTrace(denied, trace);
   return withTrace(await handler.fetch(req), trace);
 }

@@ -6,7 +6,7 @@ import { SendMessageRequest, SendMessageResponse } from '@a2a-js/sdk';
 import { answerQuestion, AgentError } from '@/lib/agent-core';
 import { answerQuestionSkill } from '@/lib/contracts';
 import { A2A_PROTOCOL_VERSION } from '@/lib/agent-card';
-import { checkApiKey, traceparentFor, withTrace } from '@/lib/http-guard';
+import { guardAgentRequest, traceparentFor, withTrace } from '@/lib/http-guard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,7 @@ function readInput(msg: { parts: { content?: { $case: string; value: unknown } }
 
 export async function POST(req: Request): Promise<Response> {
   const trace = traceparentFor(req);
-  const denied = checkApiKey(req);
+  const denied = guardAgentRequest(req);
   if (denied) return withTrace(denied, trace);
 
   const version = req.headers.get('a2a-version');
