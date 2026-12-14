@@ -15,6 +15,7 @@ import {
   type Review,
 } from './db';
 import { embedText, cosineSimilarity } from './embeddings';
+import { z } from 'zod';
 import { buildQaPrompt, type QaResult, type ProductSummary } from './prompts';
 import { chat } from './llm';
 
@@ -144,6 +145,12 @@ export function summary(asinOrId: string) {
 
 const QA_TOP_K = 5;
 
+// The model's JSON is untrusted: check it matches QaResult before it reaches a contract.
+const qaResultSchema = z.object({
+  answer: z.string(),
+  cited_reviews: z.array(z.unknown()).optional().default([]),
+});
+
 function safeParse(raw: string): QaResult {
   let s = raw.trim();
   const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -151,7 +158,9 @@ function safeParse(raw: string): QaResult {
   const a = s.indexOf('{');
   const b = s.lastIndexOf('}');
   if (a !== -1 && b !== -1) s = s.slice(a, b + 1);
-  return JSON.parse(s) as QaResult;
+  const checked = qaResultSchema.safeParse(JSON.parse(s));
+  if (!checked.success) throw new Error('model response did not match {answer: string, cited_reviews: number[]}');
+  return checked.data as QaResult;
 }
 
 export async function answerQuestion(asinOrId: string, question: string) {
