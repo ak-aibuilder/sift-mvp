@@ -37,8 +37,8 @@ const RATE_WINDOW_MS = 60_000;
 const windows = new Map<string, { start: number; count: number }>();
 
 export function agentRateLimit(): number {
-  const n = Number(process.env.SIFT_AGENT_RATE_LIMIT ?? 60);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 60;
+  const n = Math.floor(Number(process.env.SIFT_AGENT_RATE_LIMIT ?? 60));
+  return Number.isFinite(n) && n >= 1 ? n : 60; // 0.5 or junk must not become 0 (block everyone)
 }
 
 // Returns a 429 when this caller has used up its requests for the current minute.

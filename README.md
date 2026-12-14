@@ -262,8 +262,9 @@ embeddings) and pre-caches the embedding model into the image.
    Recommended: set `AGENT_LLM_API_KEY` to a second Groq key so A2A questions
    spend that key's quota, not the web app's. `/mcp` and `/a2a` allow
    `SIFT_AGENT_RATE_LIMIT` requests per minute per API key (default 60), then 429.
-   To cut off agent access, unset `SIFT_API_KEY` (or rotate it), then confirm
-   `/mcp` and `/a2a` return 503. A failing card alone does not stop access.
+   To cut off all agent access, unset `SIFT_API_KEY` and confirm `/mcp` and
+   `/a2a` return 503. To revoke one key, rotate it and confirm the old key gets
+   401 (the new key keeps working). A failing card alone does not stop access.
 3. Deploy. Verify the product list, a summary, and a Q&A all work on the public URL.
 
 **Token observability.** Each Q&A shows its token usage in the UI (per-answer + a
