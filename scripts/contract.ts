@@ -23,7 +23,8 @@ import {
 } from '@modelcontextprotocol/server';
 import { createSiftMcpServer } from '../lib/mcp-server';
 import { buildAgentCard } from '../lib/agent-card';
-import { CONTRACT_VERSION } from '../lib/contracts';
+import { z } from 'zod';
+import { CONTRACT_VERSION, answerQuestionSkill } from '../lib/contracts';
 
 const SNAPSHOT = path.join(__dirname, '..', 'contracts', 'snapshot.json');
 const MCP_VERSION = '2026-07-28';
@@ -110,6 +111,8 @@ async function main() {
     mcp_protocol_version: MCP_VERSION,
     mcp_tools: await listTools(),
     agent_card: buildAgentCard('https://sift.example'),
+    // The card only carries the skill's input schema, so snapshot the output schema too.
+    a2a_skill_output: { [answerQuestionSkill.id]: z.toJSONSchema(answerQuestionSkill.output) },
   });
   const text = JSON.stringify(current, null, 2) + '\n';
   const mode = process.argv[2] ?? 'check';

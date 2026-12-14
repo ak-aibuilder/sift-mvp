@@ -1,4 +1,78 @@
 {
+  "a2a_skill_output": {
+    "answer_question": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "asin": {
+          "type": "string"
+        },
+        "cited_reviews": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "grounding_score": {
+                "anyOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Jev grounding score. Always null in v0: not wired in yet."
+              },
+              "quote": {
+                "description": "Verbatim review text",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ref": {
+                "description": "review_id",
+                "type": "string"
+              },
+              "source": {
+                "const": "review",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "ref",
+              "quote",
+              "grounding_score"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "hedging_level": {
+          "description": "Not computed in v0",
+          "type": "null"
+        },
+        "reviews_searched": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "asin",
+        "answer",
+        "cited_reviews",
+        "hedging_level",
+        "reviews_searched"
+      ],
+      "type": "object"
+    }
+  },
   "agent_card": {
     "capabilities": {
       "extendedAgentCard": false,
