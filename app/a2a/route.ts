@@ -43,13 +43,19 @@ export async function POST(req: Request): Promise<Response> {
     return withTrace(rpcError(null, -32600, `A2A-Version ${version} not supported. This agent speaks ${A2A_PROTOCOL_VERSION}.`), trace);
   }
 
-  let body: { jsonrpc?: string; id?: Id; method?: string; params?: unknown };
+  let raw: unknown;
   try {
-    body = await req.json();
+    raw = await req.json();
   } catch {
     return withTrace(rpcError(null, -32700, 'Parse error'), trace);
   }
-  const id = body.id ?? null;
+  // Valid JSON is not necessarily an object: null, arrays and scalars are -32600.
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return withTrace(rpcError(null, -32600, 'Invalid JSON-RPC request'), trace);
+  }
+  const body = raw as { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
+  const id: Id =
+    typeof body.id === 'string' || typeof body.id === 'number' ? body.id : null;
   if (body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
     return withTrace(rpcError(id, -32600, 'Invalid JSON-RPC request'), trace);
   }
@@ -57,6 +63,9 @@ export async function POST(req: Request): Promise<Response> {
     return withTrace(rpcError(id, -32601, `Method ${body.method} not supported. v0 serves SendMessage only.`), trace);
   }
 
+  if (body.params != null && (typeof body.params !== 'object' || Array.isArray(body.params))) {
+    return withTrace(rpcError(id, -32602, 'params must be an object'), trace);
+  }
   const request = SendMessageRequest.fromJSON(body.params ?? {});
   const msg = request.message;
   if (!msg) return withTrace(rpcError(id, -32602, 'params.message is required'), trace);
