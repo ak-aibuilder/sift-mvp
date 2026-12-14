@@ -9,9 +9,19 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 
 export const API_KEY_HEADER = 'x-api-key';
 
+// Decision: an unset key is only allowed outside production. `next start` and the
+// Dockerfile both run with NODE_ENV=production, so a deploy that forgets
+// SIFT_API_KEY fails closed (503) instead of exposing SendMessage and its LLM spend.
 export function checkApiKey(req: Request): Response | null {
   const expected = process.env.SIFT_API_KEY;
-  if (!expected) return null; // unset means open (local dev only)
+  if (!expected) {
+    if (process.env.NODE_ENV !== 'production') return null; // open for local dev only
+    console.error('SIFT_API_KEY is not set; refusing agent requests in production.');
+    return Response.json(
+      { error: 'Service misconfigured: SIFT_API_KEY is not set.' },
+      { status: 503 }
+    );
+  }
   const got = req.headers.get(API_KEY_HEADER) ?? '';
   const a = Buffer.from(got);
   const b = Buffer.from(expected);

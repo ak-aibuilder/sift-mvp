@@ -253,6 +253,7 @@ embeddings) and pre-caches the embedding model into the image.
 1. Create a Railway service from this repo (it auto-detects the Dockerfile).
 2. **Set these Variables in the Railway service** (or the Q&A endpoint 500s):
    `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. Railway injects `PORT` automatically.
+   Also set `SIFT_API_KEY`: in production `/mcp` and `/a2a` return 503 without it.
 3. Deploy. Verify the product list, a summary, and a Q&A all work on the public URL.
 
 **Token observability.** Each Q&A shows its token usage in the UI (per-answer + a
