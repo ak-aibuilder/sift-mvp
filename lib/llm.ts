@@ -27,19 +27,29 @@ export function getModel(): string {
   return process.env.LLM_MODEL || DEFAULT_MODEL;
 }
 
-let _client: OpenAI | null = null;
+// Decision: agent traffic (A2A) can run on its own provider key, AGENT_LLM_API_KEY,
+// so an integration burst hits that key's rate limits and spend, not the web
+// app's. Unset, agents share LLM_API_KEY (fine for local dev).
+export type KeyScope = 'web' | 'agent';
 
-export function getLlm(): OpenAI {
-  if (_client) return _client;
-  const apiKey = process.env.LLM_API_KEY || '';
+const _clients = new Map<string, OpenAI>();
+
+export function getLlm(scope: KeyScope = 'web'): OpenAI {
+  const apiKey =
+    (scope === 'agent' && process.env.AGENT_LLM_API_KEY) || process.env.LLM_API_KEY || '';
   const baseURL = process.env.LLM_BASE_URL || DEFAULT_BASE_URL;
   if (!apiKey) {
     throw new Error(
       'LLM_API_KEY is not set. Copy .env.example to .env.local and add your key.'
     );
   }
-  _client = new OpenAI({ baseURL, apiKey });
-  return _client;
+  const cacheKey = `${baseURL}\n${apiKey}`;
+  let client = _clients.get(cacheKey);
+  if (!client) {
+    client = new OpenAI({ baseURL, apiKey });
+    _clients.set(cacheKey, client);
+  }
+  return client;
 }
 
 export type ChatMessage = OpenAI.Chat.ChatCompletionMessageParam;
@@ -59,6 +69,8 @@ export interface ChatOptions {
   jsonMode?: boolean;
   model?: string;
   maxTokens?: number;
+  // Which provider key to bill: 'agent' uses AGENT_LLM_API_KEY when set.
+  keyScope?: KeyScope;
 }
 
 export async function chat(
@@ -80,7 +92,7 @@ export async function chat(
     // Groq-only flag: keep the reasoning text out of message.content.
     ...(reasoning && isGroq ? { include_reasoning: false } : {}),
   };
-  const res = await getLlm().chat.completions.create(
+  const res = await getLlm(opts.keyScope).chat.completions.create(
     params as OpenAI.Chat.ChatCompletionCreateParamsNonStreaming
   );
 

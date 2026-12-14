@@ -163,7 +163,11 @@ function safeParse(raw: string): QaResult {
   return checked.data as QaResult;
 }
 
-export async function answerQuestion(asinOrId: string, question: string) {
+// Who is asking: the web app (shoppers) or an agent over A2A. Agent calls can use
+// their own LLM key (AGENT_LLM_API_KEY) so they never spend the web app's quota.
+export type Caller = 'web' | 'agent';
+
+export async function answerQuestion(asinOrId: string, question: string, caller: Caller = 'web') {
   if (!question.trim()) throw new AgentError('bad_input', 'A non-empty question is required.');
   const p = resolveProduct(asinOrId);
   const { ranked, searched } = await retrieve(p.id, question, QA_TOP_K);
@@ -181,7 +185,7 @@ export async function answerQuestion(asinOrId: string, question: string) {
         { role: 'system', content: system },
         { role: 'user', content: user },
       ],
-      { temperature: 0.1, jsonMode: true, maxTokens: 700 }
+      { temperature: 0.1, jsonMode: true, maxTokens: 700, keyScope: caller }
     );
     parsed = safeParse(res.content);
   } catch (e) {
@@ -200,7 +204,11 @@ export async function answerQuestion(asinOrId: string, question: string) {
       prompt_tokens: res.prompt_tokens,
       completion_tokens: res.completion_tokens,
       sources: ranked.length,
-      question: question.slice(0, 200),
+      caller,
+      // Decision: never log question text. Callers (shoppers and agents) can put
+      // personal context in a question, and Railway keeps stdout. Length is enough
+      // to spot runaway prompts.
+      question_chars: question.length,
     })}`
   );
 

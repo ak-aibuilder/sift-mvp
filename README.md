@@ -260,6 +260,9 @@ embeddings) and pre-caches the embedding model into the image.
    - `PUBLIC_BASE_URL` (the service's https URL): without it, only the agent card
      (`/.well-known/agent-card.json`) returns 503. `/mcp` and `/a2a` still serve
      callers who have the key and know the URLs.
+   Recommended: set `AGENT_LLM_API_KEY` to a second Groq key so A2A questions
+   spend that key's quota, not the web app's. `/mcp` and `/a2a` allow
+   `SIFT_AGENT_RATE_LIMIT` requests per minute per API key (default 60), then 429.
    To cut off agent access, unset `SIFT_API_KEY` (or rotate it), then confirm
    `/mcp` and `/a2a` return 503. A failing card alone does not stop access.
 3. Deploy. Verify the product list, a summary, and a Q&A all work on the public URL.
@@ -268,7 +271,8 @@ embeddings) and pre-caches the embedding model into the image.
 running session total) and logs a structured line to stdout that Railway captures:
 `[token_usage] {"op":"qa","product_id":"…","total_tokens":953,…}`. Search
 `token_usage` in the Railway service logs to audit or troubleshoot high-usage
-operations.
+operations. The line records the caller (`web` or `agent`) and the question's length,
+never the question text.
 
 ## What works / what doesn't
 

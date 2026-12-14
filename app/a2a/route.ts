@@ -84,7 +84,7 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   try {
-    const r = await answerQuestion(input.asin, input.question);
+    const r = await answerQuestion(input.asin, input.question, 'agent');
     const result = {
       asin: r.asin,
       answer: r.answer,
