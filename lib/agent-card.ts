@@ -55,10 +55,26 @@ export function buildAgentCard(baseUrl: string): Record<string, unknown> {
   return AgentCard.toJSON(AgentCard.fromJSON(card)) as Record<string, unknown>;
 }
 
-export function publicBaseUrl(req: Request): string {
-  if (process.env.PUBLIC_BASE_URL) return process.env.PUBLIC_BASE_URL.replace(/\/$/, '');
+// Decision: in production the card's endpoint comes only from PUBLIC_BASE_URL
+// (an https origin). Deriving it from Host / X-Forwarded-* headers would let a
+// spoofed header, cached publicly, point clients and their API key elsewhere.
+// Outside production the request's own host is used so local dev just works.
+// Returns null when production has no usable PUBLIC_BASE_URL.
+export function publicBaseUrl(req: Request): { url: string; configured: boolean } | null {
+  const configured = process.env.PUBLIC_BASE_URL?.trim();
+  if (configured) {
+    let u: URL;
+    try {
+      u = new URL(configured);
+    } catch {
+      return null;
+    }
+    if (process.env.NODE_ENV === 'production' && u.protocol !== 'https:') return null;
+    return { url: u.origin, configured: true };
+  }
+  if (process.env.NODE_ENV === 'production') return null;
   const u = new URL(req.url);
   const proto = req.headers.get('x-forwarded-proto') ?? u.protocol.replace(':', '');
   const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? u.host;
-  return `${proto}://${host}`;
+  return { url: `${proto}://${host}`, configured: false };
 }
