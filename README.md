@@ -244,6 +244,8 @@ agent card are generated from it, and `npm run contract:check` (run in CI)
 compares what the server actually advertises with `contracts/snapshot.json`.
 Any change to a tool or the card fails the build until `CONTRACT_VERSION` is
 bumped and the snapshot is regenerated with `npm run contract:update`.
+On pull requests, CI also compares the snapshot with the base branch's, so editing
+a schema and its snapshot together still fails unless `CONTRACT_VERSION` moved.
 
 ## Deploy (Railway)
 

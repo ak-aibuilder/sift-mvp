@@ -18,5 +18,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm rebuild better-sqlite3
       - run: npm run typecheck
-      # Fails if the MCP tools or the A2A agent card drift from contracts/snapshot.json.
+      # On PRs, fetch the base branch so contract:check can compare snapshots with it.
+      - if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      # Fails if the MCP tools or the A2A agent card drift from contracts/snapshot.json,
+      # and on PRs if the contract changed from the base branch without a version bump.
       - run: npm run contract:check
+        env:
+          CONTRACT_BASE_REF: ${{ github.event_name == 'pull_request' && 'FETCH_HEAD' || '' }}

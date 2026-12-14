@@ -6,7 +6,13 @@
 //
 //   npm run contract:check    fails on any drift
 //   npm run contract:update   rewrites the snapshot; refuses unless CONTRACT_VERSION moved
+//
+// With CONTRACT_BASE_REF set (CI does this on pull requests), check also compares
+// the snapshot with the one on that git ref. A PR that edits a schema and its
+// snapshot together still matches locally, so this is the step that catches a
+// changed contract shipped under a version consumers already use.
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -64,6 +70,40 @@ function stable(v: unknown): unknown {
   return v;
 }
 
+// The snapshot as committed on `ref`, or null if that ref has none yet.
+function snapshotAt(ref: string): string | null {
+  try {
+    return execFileSync('git', ['show', `${ref}:contracts/snapshot.json`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+}
+
+// Fails if the advertised contract differs from the base ref's but the version did not move.
+function checkAgainstBase(ref: string, current: Record<string, unknown>) {
+  const baseText = snapshotAt(ref);
+  if (baseText === null) {
+    return console.error(`No contracts/snapshot.json on ${ref}; skipping the version check against it.`);
+  }
+  const base = JSON.parse(baseText) as Record<string, unknown>;
+  const withoutVersion = (o: Record<string, unknown>) =>
+    JSON.stringify(stable({ ...o, contract_version: undefined }));
+  if (withoutVersion(base) === withoutVersion(current)) {
+    return console.error(`Contract content unchanged from ${ref}.`);
+  }
+  if (base.contract_version === current.contract_version) {
+    console.error(
+      `Contract changed since ${ref} but CONTRACT_VERSION is still ${current.contract_version}. ` +
+        'Bump it in lib/contracts.ts, then run npm run contract:update.'
+    );
+    process.exit(1);
+  }
+  console.error(`Contract changed since ${ref}: ${base.contract_version} -> ${current.contract_version}.`);
+}
+
 async function main() {
   const current = stable({
     contract_version: CONTRACT_VERSION,
@@ -96,6 +136,9 @@ async function main() {
     process.exit(1);
   }
   console.error(`Contract ${CONTRACT_VERSION} matches the snapshot.`);
+
+  const baseRef = process.env.CONTRACT_BASE_REF;
+  if (baseRef) checkAgainstBase(baseRef, current as Record<string, unknown>);
 }
 
 main().catch((e) => {
