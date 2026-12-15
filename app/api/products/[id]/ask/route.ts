@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { answerQuestion, AgentError } from '@/lib/agent-core';
-import { checkWebRateLimit } from '@/lib/http-guard';
+import { checkWebGlobalLimit, checkWebIpLimit } from '@/lib/http-guard';
 import { MAX_QUESTION_CHARS } from '@/lib/display';
 
 export const runtime = 'nodejs';
@@ -14,9 +14,9 @@ export async function POST(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  // Rate limit before parsing anything, so refused requests cost almost nothing.
-  const limited = checkWebRateLimit(req);
-  if (limited) return limited;
+  // Per-IP limit before parsing anything, so refused requests cost almost nothing.
+  const ipLimited = checkWebIpLimit(req);
+  if (ipLimited) return ipLimited;
 
   const { id } = await params;
 
@@ -35,6 +35,10 @@ export async function POST(
       { status: 400 }
     );
   }
+
+  // Global cap only once the question is valid, so junk requests can't spend it.
+  const globalLimited = checkWebGlobalLimit();
+  if (globalLimited) return globalLimited;
 
   try {
     const r = await answerQuestion(id, question);

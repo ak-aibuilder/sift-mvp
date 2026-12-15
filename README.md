@@ -271,9 +271,12 @@ kept, so a multi-agent caller can follow one request across hops.
   `SIFT_WEB_GLOBAL_RATE_LIMIT` per minute (default 120). Past either one, the route
   returns 429 with `Retry-After` and a message the Ask box shows as is. The IP is the
   first `X-Forwarded-For` entry, which Railway's edge sets. A value that isn't a
-  valid IP falls into one shared bucket. The global cap is the real ceiling on
-  Groq spend: even someone rotating IPs can't push past it. Questions are also
-  capped at 500 characters.
+  valid IP falls into one shared bucket. The global cap bounds web Q&A's Groq
+  calls: even someone rotating IPs can't push past it. It only counts valid
+  questions. It is not a cap on all Groq spend, though. A2A calls have their own
+  limiter and share `LLM_API_KEY` unless `AGENT_LLM_API_KEY` is set, and the
+  counters live in memory, so they reset when the service restarts. Questions are
+  also capped at 500 characters.
 - **Separate model key.** A2A questions use `AGENT_LLM_API_KEY` when set. Create
   it in its own Groq project and give that project a lower custom request limit,
   so agent traffic can't take all of the request quota. Groq enforces token limits

@@ -39,17 +39,24 @@ const MAX_TRACKED_KEYS = 10_000;
 
 type Window = { start: number; count: number };
 
+const OVERFLOW_KEY = '__overflow__';
+
 // Counts one request against `key` and returns its window.
 function hit(windows: Map<string, Window>, key: string, now: number): Window {
   let w = windows.get(key);
   if (!w || now - w.start >= RATE_WINDOW_MS) {
     // Drop expired windows so made-up keys (spoofed IPs, junk headers) can't grow the map.
-    if (windows.size > 1000) {
+    if (!w && windows.size >= 1000) {
       for (const [k, v] of windows) if (now - v.start >= RATE_WINDOW_MS) windows.delete(k);
-      if (windows.size > MAX_TRACKED_KEYS) windows.clear(); // flood of live keys: reset rather than leak
+      // Still full of live keys: new callers share one overflow bucket. Existing
+      // counters stay intact, so a throttled caller can't reset itself by flooding.
+      if (windows.size >= MAX_TRACKED_KEYS) key = OVERFLOW_KEY;
     }
-    w = { start: now, count: 0 };
-    windows.set(key, w);
+    w = windows.get(key);
+    if (!w || now - w.start >= RATE_WINDOW_MS) {
+      w = { start: now, count: 0 };
+      windows.set(key, w);
+    }
   }
   w.count += 1;
   return w;
@@ -109,26 +116,29 @@ export function webGlobalRateLimit(): number {
 const webIpWindows = new Map<string, Window>();
 const webGlobalWindow = new Map<string, Window>();
 
-// Two limits on the web Q&A route: one per client IP, and one across all callers.
-// The global cap is the backstop: even a caller who rotates IPs can't push Groq
-// calls past it. A request refused per IP doesn't count toward the global cap, so
-// one noisy client can't use up everyone else's share.
-export function checkWebRateLimit(req: Request, now = Date.now()): Response | null {
+// Two limits on the web Q&A route, checked at different points.
+// checkWebIpLimit runs first, before the body is read, so a flood from one client
+// is refused cheaply. checkWebGlobalLimit runs only once the question is valid, so
+// the shared allowance is spent on real answers, not on junk requests. The global
+// cap is the backstop: even a caller who rotates IPs can't push web Groq calls past
+// it. A request refused per IP never reaches the global count, so one noisy client
+// can't use up everyone else's share.
+export function checkWebIpLimit(req: Request, now = Date.now()): Response | null {
   const perIp = hit(webIpWindows, clientIp(req), now);
-  if (perIp.count > webRateLimit()) {
-    return Response.json(
-      { error: "You're asking questions faster than Sift can answer. Please wait a minute and try again." },
-      { status: 429, headers: { 'retry-after': retryAfterSeconds(perIp, now) } }
-    );
-  }
+  if (perIp.count <= webRateLimit()) return null;
+  return Response.json(
+    { error: "You're asking questions faster than Sift can answer. Please wait a minute and try again." },
+    { status: 429, headers: { 'retry-after': retryAfterSeconds(perIp, now) } }
+  );
+}
+
+export function checkWebGlobalLimit(now = Date.now()): Response | null {
   const global = hit(webGlobalWindow, 'all', now);
-  if (global.count > webGlobalRateLimit()) {
-    return Response.json(
-      { error: 'Sift is getting a lot of questions right now. Please try again in a minute.' },
-      { status: 429, headers: { 'retry-after': retryAfterSeconds(global, now) } }
-    );
-  }
-  return null;
+  if (global.count <= webGlobalRateLimit()) return null;
+  return Response.json(
+    { error: 'Sift is getting a lot of questions right now. Please try again in a minute.' },
+    { status: 429, headers: { 'retry-after': retryAfterSeconds(global, now) } }
+  );
 }
 
 // API key first, then the per-key rate limit. Both agent routes call this.
