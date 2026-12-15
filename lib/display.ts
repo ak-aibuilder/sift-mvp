@@ -3,6 +3,11 @@
 import type { Category } from './db';
 import type { OverallSentiment, AspectSentiment } from './prompts';
 
+// Decision: cap web Q&A question length. Every character goes into the Groq prompt,
+// and the Ask box is public. 500 characters is plenty for a question about reviews.
+// Shared so the input's maxLength and the API check agree.
+export const MAX_QUESTION_CHARS = 500;
+
 export const CATEGORY_LABELS: Record<Category, string> = {
   fashion: 'Fashion',
   health_personal_care: 'Health & Personal Care',
