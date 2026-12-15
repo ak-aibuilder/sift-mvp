@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MAX_QUESTION_CHARS } from "@/lib/display";
 
 interface Source {
   review_id: string;
@@ -47,7 +48,10 @@ export function AskBox({ productId }: { productId: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: trimmed }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
+      if (res.status === 429) {
+        throw new Error(data?.error || "Too many questions right now. Please wait a minute and try again.");
+      }
       if (!res.ok) throw new Error(data?.error || "Something went wrong.");
       setResult(data as AskResponse);
       setSessionTokens((t) => t + (data?.usage?.total_tokens || 0));
@@ -70,6 +74,7 @@ export function AskBox({ productId }: { productId: string }) {
         <input
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
+          maxLength={MAX_QUESTION_CHARS}
           placeholder="e.g. Does this cause any side effects?"
           className="flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none placeholder:text-zinc-400 focus:border-zinc-500"
         />

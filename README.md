@@ -57,7 +57,7 @@ flowchart TB
     AGENT["AI clients<br/>(MCP or A2A, with API key)"]
     subgraph app["Next.js 16 App · Railway container"]
         SC["Server Components<br/>(home, product detail)"]
-        AR["API Routes<br/>/api/products · /summary · /ask"]
+        AR["API Routes<br/>/api/products · /summary · /ask<br/>(/ask: per-IP + global rate limit)"]
         AG["Agent routes<br/>/mcp · /a2a · agent card<br/>(key check + rate limit)"]
     end
     subgraph data["SQLite · data/sift.db (baked into image)"]
@@ -265,6 +265,23 @@ kept, so a multi-agent caller can follow one request across hops.
 - **Rate limit.** `SIFT_AGENT_RATE_LIMIT` requests per minute per API key (default
   60) across `/mcp` and `/a2a`, then 429 with `Retry-After`. The counter is in
   memory, which is right for one instance; it would need shared storage to scale out.
+- **Web Q&A limits.** The Ask box's route (`/api/products/[id]/ask`) has no key,
+  so it gets two limits instead. Each client IP gets `SIFT_WEB_RATE_LIMIT`
+  questions per minute (default 10). All callers together get
+  `SIFT_WEB_GLOBAL_RATE_LIMIT` per minute (default 120). Past either one, the route
+  returns 429 with `Retry-After` and a message the Ask box shows as is. The IP is the
+  first `X-Forwarded-For` entry, which Railway's edge sets. If that isn't a valid
+  IP, `X-Real-IP` is used instead. If neither is valid, the request falls into one
+  shared bucket. The global cap bounds how many web
+  questions reach the model: even someone rotating IPs can't push past it. It
+  counts valid questions, not Groq HTTP requests. The OpenAI client retries a
+  failed call up to twice, so one question can make up to three requests. Both
+  limits use fixed 60-second windows, not a rolling minute, so up to twice the
+  limit can pass in the seconds around a window boundary. The global cap is not
+  a cap on all Groq spend, either. A2A calls have their own
+  limiter and share `LLM_API_KEY` unless `AGENT_LLM_API_KEY` is set, and the
+  counters live in memory, so they reset when the service restarts. Questions are
+  also capped at 500 characters.
 - **Separate model key.** A2A questions use `AGENT_LLM_API_KEY` when set. Create
   it in its own Groq project and give that project a lower custom request limit,
   so agent traffic can't take all of the request quota. Groq enforces token limits
@@ -316,6 +333,8 @@ embeddings) and pre-caches the embedding model into the image.
    | `PUBLIC_BASE_URL` | the service's https URL | Agent card returns 503 |
    | `AGENT_LLM_API_KEY` | a key from a separate Groq project (recommended; token limits stay shared org-wide) | A2A shares `LLM_API_KEY` |
    | `SIFT_AGENT_RATE_LIMIT` | requests per minute per key | Defaults to 60 |
+   | `SIFT_WEB_RATE_LIMIT` | web Q&A questions per minute per client IP | Defaults to 10 |
+   | `SIFT_WEB_GLOBAL_RATE_LIMIT` | web Q&A questions per minute, all callers combined | Defaults to 120 |
 
    If you deployed before Dec 2026, check `LLM_MODEL`: an old value of
    `llama-3.1-8b-instant` points at a model Groq has retired, and Q&A will fail.
