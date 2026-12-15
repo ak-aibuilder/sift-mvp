@@ -68,7 +68,7 @@
     "effort": "low",
     "id": "beauty-B08TMGNR1N",
     "question": "How many sessions before you see results?",
-    "expect": "answerable",
+    "expect": "absent",
     "ms": 582,
     "answer": "None of the provided reviews state how many sessions are needed to see results. In fact, the reviewers report not seeing results even after several weeks or months of use.",
     "cited": [],
@@ -217,7 +217,7 @@
     "effort": "low",
     "id": "fashion-B0777PFY9C",
     "question": "How long do the heels last?",
-    "expect": "answerable",
+    "expect": "absent",
     "ms": 7597,
     "answer": "The reviews do not provide any information about how long the replacement heels last.",
     "cited": [],
@@ -250,7 +250,7 @@
     "effort": "low",
     "id": "health_personal_care-B0C1GMFYQG",
     "question": "Does it cause side effects?",
-    "expect": "absent",
+    "expect": "answerable",
     "ms": 6593,
     "answer": "Two reviewers explicitly report side effects: one says the product caused brain fog, aches and pain, and another says it spiked their blood pressure. No other reviews mention side effects directly.",
     "cited": [
@@ -394,7 +394,7 @@
     "effort": "medium",
     "id": "beauty-B08TMGNR1N",
     "question": "How many sessions before you see results?",
-    "expect": "answerable",
+    "expect": "absent",
     "ms": 9152,
     "answer": "The reviews do not provide any information about how many sessions are needed before seeing results; they only note that the reviewers did not see results after several weeks or months of use.",
     "cited": [],
@@ -511,7 +511,7 @@
     "question": "Can you wear them for driving at night?",
     "expect": "answerable",
     "ms": 7449,
-    "error": "Answer generation failed: 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv1pqccnefy9pfpcyf8w46pd` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6887, Requested 1302. Please try again in 1.4175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+    "error": "HTTP 429"
   },
   {
     "effort": "medium",
@@ -536,7 +536,7 @@
     "effort": "medium",
     "id": "fashion-B0777PFY9C",
     "question": "How long do the heels last?",
-    "expect": "answerable",
+    "expect": "absent",
     "ms": 9099,
     "answer": "The reviews do not provide any specific information about how long the replacement heels last; none of them mention a duration or lifespan.",
     "cited": [],
@@ -569,7 +569,7 @@
     "effort": "medium",
     "id": "health_personal_care-B0C1GMFYQG",
     "question": "Does it cause side effects?",
-    "expect": "absent",
+    "expect": "answerable",
     "ms": 9470,
     "answer": "Three reviewers reported side effects. One reviewer said the product caused brain fog, aches and pain (review 2). Another warned that it can spike blood pressure due to high sodium (review 4). A third noted their blood pressure changed after a week and a half of use (review 5).",
     "cited": [

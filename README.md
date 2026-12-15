@@ -358,7 +358,8 @@ June 2026 Llama 3.1 8B results are kept in docs/eval-results.md for comparison.
   → [docs/star-breakdown-explainer.md](docs/star-breakdown-explainer.md)
 - **Llama over-counted on borderline-thin topics.** Asked "is it gentle on
   sensitive teeth?" with only one explicit review, Llama 3.1 8B said "multiple
-  reviewers." gpt-oss-120b says "one reviewer" on the same question.
+  reviewers." Asked the same question three times, gpt-oss-120b said "one
+  reviewer" every time.
   → [docs/rag-overcounting-explainer.md](docs/rag-overcounting-explainer.md)
 - **Retrieval can miss the other side.** For "is it worth the price?" on Dentitox,
   the top 5 retrieved reviews were all positive, so the answer leaves out the 1-star
@@ -373,11 +374,13 @@ June 2026 Llama 3.1 8B results are kept in docs/eval-results.md for comparison.
   contention.
 
 **Eval scorecard (gpt-oss-120b):** `npm run validate` gives 24 pass, 2 fail, 1 warn.
-By hand, 4 of 5 evals pass: Eval 1 has one elided quote, the Eval 5 failure is a
-keyword-check miss on a correct hedge, and Eval 4 is the documented data-gap case.
+By hand, 4 of 5 evals pass, scored the same way as the Llama run: Eval 1 is scoped
+to the health products, where the only flag is a `<br />` checker false positive
+(one fashion quote is also elided, outside that scope). The Eval 5 failure is a
+keyword-check miss on a correct hedge. Eval 4 fails on the documented data gap.
 
-**Reasoning effort:** `low` and `medium` gave the same grounding and accuracy on 20
-questions, and medium used about 2.3x the completion tokens, so Sift stays on `low`.
+**Reasoning effort:** `low` and `medium` gave the same grounding and accuracy on 19
+comparable question pairs (a 20th medium call hit a rate limit), and medium used about 2.3x the completion tokens, so Sift stays on `low`.
 Run it yourself with `npx tsx scripts/compare-effort.ts out.json low,medium`. Full results
 in [docs/eval-results.md](docs/eval-results.md); model behaviors in
 [docs/model-behavior-log.md](docs/model-behavior-log.md); per-phase build notes in

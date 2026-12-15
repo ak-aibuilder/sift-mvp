@@ -16,7 +16,7 @@ Pre-build data readiness for each eval is documented in `docs/dataset-readiness.
 
 | Eval | What it checks | Latest result (gpt-oss-120b) | Date |
 |---|---|---|---|
-| 1 - Factual fidelity | Every representative_quote traces to a real review | ⚠️ 7/9 strict, 8/9 by hand (one elided quote, one `<br />` false positive) | 2026-12-15 |
+| 1 - Factual fidelity | Every representative_quote traces to a real review | ✅ PASS on the health products (Eval 1's scope) once the `<br />` false positive is cleared; 8/9 across all products (one elided fashion quote) | 2026-12-15 |
 | 2 - Aspect extraction | Dominant aspect (taste/effectiveness) ranks #1 or #2 | ✅ PASS (3/3) | 2026-12-15 |
 | 3 - Star-breakdown math | star_breakdown sums to the review count | ✅ PASS (9/9, computed from the DB) | 2026-12-15 |
 | 4 - RAG retrieval relevance | 4/5 returned sources are on-topic | ✅ PASS where aspect present (5/5, 5/5); ⚠️ health side effects 3/5 (data gap) | 2026-12-15 |
@@ -99,14 +99,16 @@ reviews. That's a retrieval ranking issue, not a grounding one.
 
 `scripts/compare-effort.ts` asked 20 questions across all 9 products at both
 levels (raw output: [effort-comparison-2026-12-15.json](effort-comparison-2026-12-15.json)).
-One medium call hit Groq's free-tier rate limit, so 19 pairs are comparable.
+One medium call hit Groq's free-tier rate limit, so 19 pairs are comparable. The
+stored file keeps the first 400 characters of each cited review; the script now
+saves the full citation objects for future runs.
 
 | | low | medium |
 |---|---|---|
 | Completion tokens per answer (mean) | 120 | 277 |
 | Median latency | 6.1 s | 7.3 s |
 | Fabricated facts | 0 | 0 |
-| Correct "no evidence" answers on absent topics | 4/4 | 4/4 |
+| Correct "no evidence" answers on absent topics | 5/5 | 5/5 |
 
 Latency is noisy here because the free tier rate-limits and the SDK retries, so
 some low answers that took about 6 s were waiting, not thinking. Unthrottled low
@@ -116,17 +118,22 @@ Grounding and accuracy came out the same. Every cited quote is a real review in
 both runs, and neither level invented a fact. Medium was more balanced once (it
 added a reviewer who found the shoe heels hard to fit) and slightly wordier with
 hedges. Low was more complete once (it cited a third battery review that medium
-dropped). Both now count "one reviewer" correctly on the sensitive-gums question
-that Llama over-counted as "multiple reviewers."
+dropped). Both count "one reviewer" on the sensitive-gums question. I also asked
+Llama's problem question, "Is it gentle on sensitive teeth?", three times at low:
+all three answers said "one reviewer" and cited one review, where Llama said
+"multiple reviewers."
 
 **Recommendation: keep `low`.** Medium costs about 2.3x the completion tokens for
 no measurable gain in grounding on this data.
 
-Two questions in the script were labeled wrong. Irish Moss "Does it cause side
-effects?" is marked `absent`, but 2 to 3 reviews do report brain fog and a blood
-pressure spike, and both levels cited them correctly. "How many sessions before you
-see results?" on the IPL device is marked `answerable`, but no review gives a count,
-and both levels said so.
+Three questions in the script were labeled wrong, and this PR fixes the labels in
+the script and in the stored results. Irish Moss "Does it cause side effects?" was
+marked `absent`, but 2 to 3 reviews do report brain fog and a blood pressure spike,
+and both levels cited them correctly. "How many sessions before you see results?"
+on the IPL device and "How long do the heels last?" were marked `answerable`, but no
+review gives a session count or a lifespan, and both levels said so. With the
+corrected labels there are 5 absent-topic questions, and both levels abstained on
+all of them.
 
 ---
 

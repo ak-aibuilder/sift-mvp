@@ -19,7 +19,7 @@ const QUESTIONS: [string, string, 'answerable' | 'absent'][] = [
   ['beauty-B09B9VR2RK', 'Is it gentle on sensitive gums?', 'answerable'],
   ['beauty-B09B9VR2RK', 'Is it loud?', 'absent'],
   ['beauty-B08TMGNR1N', 'Does it hurt?', 'answerable'],
-  ['beauty-B08TMGNR1N', 'How many sessions before you see results?', 'answerable'],
+  ['beauty-B08TMGNR1N', 'How many sessions before you see results?', 'absent'],
   ['beauty-B08TMGNR1N', 'Does it work on dark skin?', 'answerable'],
   ['beauty-B08B81KHK3', 'Do the lashes stay on all day?', 'answerable'],
   ['beauty-B08B81KHK3', 'Is the eyeliner easy to remove?', 'answerable'],
@@ -28,9 +28,9 @@ const QUESTIONS: [string, string, 'answerable' | 'absent'][] = [
   ['fashion-B01N9QS2I9', 'Do they actually help with color blindness?', 'answerable'],
   ['fashion-B01N9QS2I9', 'Can you wear them for driving at night?', 'answerable'],
   ['fashion-B0777PFY9C', 'Are they easy to install?', 'answerable'],
-  ['fashion-B0777PFY9C', 'How long do the heels last?', 'answerable'],
+  ['fashion-B0777PFY9C', 'How long do the heels last?', 'absent'],
   ['health_personal_care-B0C1GMFYQG', 'What does it taste like?', 'answerable'],
-  ['health_personal_care-B0C1GMFYQG', 'Does it cause side effects?', 'absent'],
+  ['health_personal_care-B0C1GMFYQG', 'Does it cause side effects?', 'answerable'],
   ['health_personal_care-B099F3JVXD', 'Did it help with gum pain?', 'answerable'],
   ['health_personal_care-B099F3JVXD', 'Is it vegan?', 'absent'],
   ['health_personal_care-B07KF3LQFM', 'Does it mix well in water?', 'answerable'],
@@ -50,11 +50,13 @@ async function main() {
         runs.push({
           effort, id, question, expect, ms: Date.now() - t0,
           answer: r.answer,
-          cited: r.cited_reviews.map((c) => c.quote.slice(0, 400)),
+          cited: r.cited_reviews,
           usage: r.usage,
         });
       } catch (e) {
-        runs.push({ effort, id, question, expect, ms: Date.now() - t0, error: (e as Error).message });
+        // Keep only a failure category: raw provider errors can include account details.
+        const status = (e as { status?: number }).status;
+        runs.push({ effort, id, question, expect, ms: Date.now() - t0, error: status ? `HTTP ${status}` : 'request failed' });
       }
       console.error(`${effort} ${id} ${question} (${Date.now() - t0} ms)`);
     }
