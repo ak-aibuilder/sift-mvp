@@ -215,8 +215,9 @@ All three MCP tools are read-only, and two of them make no model call at all:
   embeddings. Retrieval only, no generation.
 - `get_summary` returns the pre-generated summary, with the star breakdown
   recomputed from the database and a `quote_verbatim` flag on every quote. Today
-  47 of 49 quotes appear word for word in a stored review; the 2 that don't were
-  rewritten by the model, and the flag says so instead of hiding it.
+  40 of 42 quotes appear word for word in a stored review. Of the 2 that don't, one
+  had a clause cut by the model and one only differs by an HTML line break (`<br />`)
+  in the stored review. The flag says so instead of hiding it.
 
 Versions: MCP spec 2026-07-28 (`@modelcontextprotocol/server` v2, which also
 serves 2025-era clients) and A2A 1.0 (`SendMessage`, `A2A-Version: 1.0`).
