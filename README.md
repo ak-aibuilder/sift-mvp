@@ -11,8 +11,8 @@ wrote.** Instead of scrolling reviews, you see the aspects people actually discu
 
 > ⚠️ **Research preview.** Sift started as a week-1 build that deliberately surfaced
 > where a small model (Llama 3.1 8B) succeeds and fails. Groq retired that model in
-> Dec 2026, so live Q&A now runs on gpt-oss-120b. The shipped summaries and the eval
-> results below are still from Llama 3.1 8B and haven't been re-run yet. See
+> Dec 2026, so Sift now runs on gpt-oss-120b. The shipped summaries and the eval
+> results below were re-run on gpt-oss-120b on 2026-12-15. See
 > [What works / what doesn't](#what-works--what-doesnt).
 
 ## What it does
@@ -157,8 +157,8 @@ npm run dev                  # http://localhost:3000
 
 > The repo already ships `data/sift.db` with summaries + embeddings baked in, so you
 > can skip step 3 and go straight to `npm run dev` to try it. Re-run step 3 only if
-> you change the data or prompts. Note that the shipped summaries were generated
-> with Llama 3.1 8B; re-running `generate:summaries` regenerates them with gpt-oss-120b.
+> you change the data or prompts. The shipped summaries were generated with
+> gpt-oss-120b at reasoning effort `low`.
 
 Locally, `SIFT_API_KEY` can stay empty: the agent routes are open when
 `NODE_ENV` isn't `production` (`npm run dev`). `npm run start` runs in production
@@ -167,7 +167,7 @@ mode, so it needs `SIFT_API_KEY` and `PUBLIC_BASE_URL` like a real deploy.
 **Validate everything** (data integrity + all 5 evals across categories):
 
 ```bash
-npm run validate             # 26 checks; see docs/eval-results.md
+npm run validate             # 27 checks; see docs/eval-results.md
 ```
 
 ## Use a different LLM provider
@@ -336,9 +336,12 @@ never the question text.
 ## What works / what doesn't
 
 **Works well:**
-These results are from Llama 3.1 8B (June 2026) and haven't been re-run on gpt-oss-120b.
+These results are from gpt-oss-120b at reasoning effort `low` (2026-12-15). The
+June 2026 Llama 3.1 8B results are kept in docs/eval-results.md for comparison.
 
-- Quotes are real (Eval 1): copied verbatim from reviews and verified.
+- Quotes are real (Eval 1): every quote comes from a real review. 7 of 9 products
+  pass the strict verbatim check; one quote drops a clause with "...", and one is a
+  checker false positive on an HTML line break.
 - Aspect extraction (Eval 2): the dominant aspect lands in the top 2.
 - Star math (Eval 3): exact, because we **compute it from the database** rather than
   trust the model (see below).
@@ -348,14 +351,18 @@ These results are from Llama 3.1 8B (June 2026) and haven't been re-run on gpt-o
   aspect exists** in the reviews.
 
 **Known limitations (the honest part):**
-- **The model fabricates star distributions.** Llama 3.1 8B produced star breakdowns
-  that summed correctly but had the wrong per-star counts on all 9 products, always
-  biased optimistic. We override it with the real counts from the DB.
+- **Models can't be trusted with star distributions.** Llama 3.1 8B produced star
+  breakdowns that summed correctly but had the wrong per-star counts on all 9
+  products, always biased optimistic. Sift still overrides whatever the model says
+  with the real counts from the DB, whichever model is configured.
   → [docs/star-breakdown-explainer.md](docs/star-breakdown-explainer.md)
-- **The model over-counts on borderline-thin topics.** Asked "is it gentle on
-  sensitive teeth?" with only one explicit review, it says "multiple reviewers." A
-  stricter prompt helped the clear cases but the model resists it here. Documented,
-  not fully fixed. → [docs/rag-overcounting-explainer.md](docs/rag-overcounting-explainer.md)
+- **Llama over-counted on borderline-thin topics.** Asked "is it gentle on
+  sensitive teeth?" with only one explicit review, Llama 3.1 8B said "multiple
+  reviewers." gpt-oss-120b says "one reviewer" on the same question.
+  → [docs/rag-overcounting-explainer.md](docs/rag-overcounting-explainer.md)
+- **Retrieval can miss the other side.** For "is it worth the price?" on Dentitox,
+  the top 5 retrieved reviews were all positive, so the answer leaves out the 1-star
+  "save your money" reviews. The answer is grounded but one-sided.
 - **Eval 4 fails for absent content.** "Does this cause side effects?" can't return
   relevant sources because the curated supplements have almost no adverse-event
   reviews. It's a data gap, not a retrieval bug.
@@ -365,7 +372,13 @@ These results are from Llama 3.1 8B (June 2026) and haven't been re-run on gpt-o
 - **SQLite concurrency** is demo-scale (WAL mode). Heavy concurrent Q&A could see
   contention.
 
-**Eval scorecard:** 4 of 5 pass; Eval 4 is the documented data-gap case. Full results
+**Eval scorecard (gpt-oss-120b):** `npm run validate` gives 24 pass, 2 fail, 1 warn.
+By hand, 4 of 5 evals pass: Eval 1 has one elided quote, the Eval 5 failure is a
+keyword-check miss on a correct hedge, and Eval 4 is the documented data-gap case.
+
+**Reasoning effort:** `low` and `medium` gave the same grounding and accuracy on 20
+questions, and medium used about 2.3x the completion tokens, so Sift stays on `low`.
+Run it yourself with `npx tsx scripts/compare-effort.ts out.json low,medium`. Full results
 in [docs/eval-results.md](docs/eval-results.md); model behaviors in
 [docs/model-behavior-log.md](docs/model-behavior-log.md); per-phase build notes in
 [docs/build-log.md](docs/build-log.md).
