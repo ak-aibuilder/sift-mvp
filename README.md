@@ -381,9 +381,10 @@ to the health products, where the only flag is a `<br />` checker false positive
 keyword-check miss on a correct hedge. Eval 4 fails on the documented data gap.
 
 **Reasoning effort:** on 19 comparable question pairs (a 20th medium call hit a
-rate limit), neither `low` nor `medium` invented a fact, and every citation was a
-real review. Each level was a little more complete on a few questions, medium on
-two and low on one. Medium used about 2.3x the completion tokens, so Sift stays on
+rate limit), every citation was a real review at both levels and neither invented
+a review or a quote. Low made one wrong claim: on Irish Moss side effects it said
+no other reviews mentioned side effects, while medium cited a third one from the
+same retrieved set. Medium was more complete on two questions and low on one. Medium used about 2.3x the completion tokens, so Sift stays on
 `low`.
 Run it yourself with `npx tsx scripts/compare-effort.ts out.json low,medium`. Full results
 in [docs/eval-results.md](docs/eval-results.md); model behaviors in

@@ -107,26 +107,30 @@ saves the full citation objects for future runs.
 |---|---|---|
 | Completion tokens per answer (mean) | 120 | 277 |
 | Median latency | 6.1 s | 7.3 s |
-| Fabricated facts | 0 | 0 |
+| Invented reviews or quotes | 0 | 0 |
+| Wrong "no other reviews" claims | 1 | 0 |
 | Correct "no evidence" answers on absent topics | 4/4 | 4/4 |
 
 Latency is noisy here because the free tier rate-limits and the SDK retries, so
 some low answers that took about 6 s were waiting, not thinking. Unthrottled low
 answers came back in 0.4 to 1.5 s.
 
-Grounding came out the same: every cited quote is a real review in both runs, and
-neither level invented a fact. Completeness varied a little in both directions.
-Medium was more complete twice: it added a reviewer who found the shoe heels hard
-to fit, and a third side-effects review (a blood pressure warning) that low left
-out while saying no other reviews mentioned side effects. It was also slightly
+Every cited quote is a real review in both runs, and neither level invented a
+review or a quote. Low made one wrong claim, though: on Irish Moss side effects it
+said "No other reviews mention side effects directly," but medium cited a third
+review from the same retrieved set that warns about a blood pressure spike. Medium
+was more complete twice (that review, plus a reviewer who found the shoe heels
+hard to fit). It was also slightly
 wordier with hedges. Low was more complete once (it cited a third battery review that medium
 dropped). Both count "one reviewer" on the sensitive-gums question. I also asked
 Llama's problem question, "Is it gentle on sensitive teeth?", three times at low:
 all three answers said "one reviewer" and cited one review, where Llama said
 "multiple reviewers."
 
-**Recommendation: keep `low`.** Medium costs about 2.3x the completion tokens for
-no measurable gain in grounding on this data.
+**Recommendation: keep `low`.** Medium costs about 2.3x the completion tokens. On
+this data that bought one fewer wrong absence claim in 19 questions. That's a real
+difference, but too small a sample to justify the cost yet. Worth re-checking with
+more absence-style questions.
 
 Three questions in the script were labeled wrong, and this PR fixes the labels in
 the script and in the stored results. Irish Moss "Does it cause side effects?" was
