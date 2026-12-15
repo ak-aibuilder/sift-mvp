@@ -181,7 +181,7 @@ LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_API_KEY=gsk_...
 LLM_MODEL=openai/gpt-oss-120b
 LLM_REASONING_EFFORT=low     # gpt-oss only; reasoning tokens count against max_tokens
-AGENT_LLM_API_KEY=           # optional second key for A2A traffic
+AGENT_LLM_API_KEY=           # optional key for A2A traffic, from its own Groq project
 
 # e.g. Together, OpenAI, or local Ollama (http://localhost:11434/v1)
 ```
@@ -264,8 +264,11 @@ kept, so a multi-agent caller can follow one request across hops.
 - **Rate limit.** `SIFT_AGENT_RATE_LIMIT` requests per minute per API key (default
   60) across `/mcp` and `/a2a`, then 429 with `Retry-After`. The counter is in
   memory, which is right for one instance; it would need shared storage to scale out.
-- **Separate model quota.** A2A questions use `AGENT_LLM_API_KEY` when set, so agent
-  traffic can't use up the web app's Groq quota.
+- **Separate model key.** A2A questions use `AGENT_LLM_API_KEY` when set. Create
+  it in its own Groq project and give that project a lower custom request limit,
+  so agent traffic can't take all of the request quota. Groq enforces token limits
+  per organization, though, so a heavy agent burst can still slow web Q&A. Full
+  isolation needs a key from a separate Groq organization.
 - **Bad input.** Malformed JSON-RPC bodies and messages get JSON-RPC errors
   (`-32700`, `-32600`, `-32602`), not a 500. The model's JSON is validated before
   it's returned.
@@ -310,7 +313,7 @@ embeddings) and pre-caches the embedding model into the image.
    | `LLM_REASONING_EFFORT` | `low` (or `medium`) | Defaults to `low` |
    | `SIFT_API_KEY` | a long random string you give agent callers | `/mcp` and `/a2a` return 503 |
    | `PUBLIC_BASE_URL` | the service's https URL | Agent card returns 503 |
-   | `AGENT_LLM_API_KEY` | a second Groq key (recommended) | A2A shares `LLM_API_KEY` |
+   | `AGENT_LLM_API_KEY` | a key from a separate Groq project (recommended; token limits stay shared org-wide) | A2A shares `LLM_API_KEY` |
    | `SIFT_AGENT_RATE_LIMIT` | requests per minute per key | Defaults to 60 |
 
    If you deployed before Dec 2026, check `LLM_MODEL`: an old value of
