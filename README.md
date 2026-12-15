@@ -270,8 +270,9 @@ kept, so a multi-agent caller can follow one request across hops.
   questions per minute (default 10). All callers together get
   `SIFT_WEB_GLOBAL_RATE_LIMIT` per minute (default 120). Past either one, the route
   returns 429 with `Retry-After` and a message the Ask box shows as is. The IP is the
-  first `X-Forwarded-For` entry, which Railway's edge sets. A value that isn't a
-  valid IP falls into one shared bucket. The global cap bounds how many web
+  first `X-Forwarded-For` entry, which Railway's edge sets. If that isn't a valid
+  IP, `X-Real-IP` is used instead. If neither is valid, the request falls into one
+  shared bucket. The global cap bounds how many web
   questions reach the model: even someone rotating IPs can't push past it. It
   counts valid questions, not Groq HTTP requests. The OpenAI client retries a
   failed call up to twice, so one question can make up to three requests. Both
