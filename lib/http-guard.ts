@@ -41,22 +41,31 @@ type Window = { start: number; count: number };
 
 const OVERFLOW_KEY = '__overflow__';
 
+const live = (w: Window | undefined, now: number): w is Window =>
+  !!w && now - w.start < RATE_WINDOW_MS;
+
 // Counts one request against `key` and returns its window.
 function hit(windows: Map<string, Window>, key: string, now: number): Window {
   let w = windows.get(key);
-  if (!w || now - w.start >= RATE_WINDOW_MS) {
-    // Drop expired windows so made-up keys (spoofed IPs, junk headers) can't grow the map.
-    if (!w && windows.size >= 1000) {
-      for (const [k, v] of windows) if (now - v.start >= RATE_WINDOW_MS) windows.delete(k);
+  if (!w) {
+    // While an overflow window is live, every new caller joins it. This stops a
+    // caller already throttled in overflow from getting a fresh personal window
+    // once cleanup frees space, and it skips the cleanup scan below on each refusal.
+    const overflow = windows.get(OVERFLOW_KEY);
+    if (live(overflow, now)) {
+      key = OVERFLOW_KEY;
+    } else if (windows.size >= 1000) {
+      // Drop expired windows so made-up keys (spoofed IPs, junk headers) can't grow the map.
+      for (const [k, v] of windows) if (!live(v, now)) windows.delete(k);
       // Still full of live keys: new callers share one overflow bucket. Existing
       // counters stay intact, so a throttled caller can't reset itself by flooding.
       if (windows.size >= MAX_TRACKED_KEYS) key = OVERFLOW_KEY;
     }
     w = windows.get(key);
-    if (!w || now - w.start >= RATE_WINDOW_MS) {
-      w = { start: now, count: 0 };
-      windows.set(key, w);
-    }
+  }
+  if (!live(w, now)) {
+    w = { start: now, count: 0 };
+    windows.set(key, w);
   }
   w.count += 1;
   return w;
