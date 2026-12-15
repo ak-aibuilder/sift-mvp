@@ -5,11 +5,10 @@
 // Deterministic checks need no API key. The RAG section (Eval 4/5, FM-2/FM-4)
 // makes live LLM calls and is skipped with a warning if LLM_API_KEY is unset.
 
-try {
-  process.loadEnvFile('.env.local');
-} catch {
-  /* defaults apply */
-}
+import { loadLocalEnv } from './load-env';
+
+// Load .env.local if present; a missing file means defaults apply.
+loadLocalEnv();
 
 import {
   getDb,

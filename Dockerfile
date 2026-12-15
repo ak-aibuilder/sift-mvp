@@ -12,7 +12,7 @@ ENV NODE_ENV=production
 
 # Install dependencies first (better layer caching). npm ci needs devDeps for the
 # build + warm steps, so don't set NODE_ENV=production before this.
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --include=dev
 
 # App source — includes data/sift.db with baked summaries + embeddings.

@@ -6,11 +6,10 @@
 // Decision: embed "title. body" (not body alone) — titles are short and topical
 // (e.g. "Upset my stomach"), which improves retrieval recall for Q&A.
 
-try {
-  process.loadEnvFile('.env.local');
-} catch {
-  /* defaults apply */
-}
+import { loadLocalEnv } from './load-env';
+
+// Load .env.local if present; a missing file means defaults apply.
+loadLocalEnv();
 
 import {
   getAllProducts,
