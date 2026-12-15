@@ -14,17 +14,20 @@ Pre-build data readiness for each eval is documented in `docs/dataset-readiness.
 
 ## Summary
 
-| Eval | What it checks | Latest result | Date |
+| Eval | What it checks | Latest result (gpt-oss-120b) | Date |
 |---|---|---|---|
-| 1 — Factual fidelity | Every representative_quote traces to a real review | ✅ PASS | 2026-06-14 |
-| 2 — Aspect extraction | Dominant aspect (taste/effectiveness) ranks #1 or #2 | ✅ PASS | 2026-06-14 |
-| 3 — Star-breakdown math | star_breakdown sums to the review count | ✅ PASS | 2026-06-14 |
-| 4 — RAG retrieval relevance | 4/5 returned sources are on-topic | ✅ PASS where aspect present (5/5, 4/5, 5/5); ❌ only on absent content (side-effects) | 2026-06-15 |
-| 5 — RAG answer grounding | Hedges appropriately on thin (2-review) evidence | ✅ PASS | 2026-06-15 |
+| 1 - Factual fidelity | Every representative_quote traces to a real review | ✅ PASS on the health products (Eval 1's scope) once the `<br />` false positive is cleared; 8/9 across all products (one elided fashion quote) | 2026-12-15 |
+| 2 - Aspect extraction | Dominant aspect (taste/effectiveness) ranks #1 or #2 | ✅ PASS (3/3) | 2026-12-15 |
+| 3 - Star-breakdown math | star_breakdown sums to the review count | ✅ PASS (9/9, computed from the DB) | 2026-12-15 |
+| 4 - RAG retrieval relevance | 4/5 returned sources are on-topic | ✅ PASS where aspect present (5/5, 5/5); ⚠️ health side effects 3/5 (data gap) | 2026-12-15 |
+| 5 - RAG answer grounding | Hedges appropriately on thin (2-review) evidence | ✅ PASS by hand; the keyword check misses one hedge (see below) | 2026-12-15 |
+
+The June 2026 results on Llama 3.1 8B are kept below for comparison. Groq retired
+that model in Dec 2026.
 
 **Phase 2 checkpoint:** 3/3 of Evals 1–3 pass → proceed. ✅
 **Phase 3 checkpoint:** 1/2 of Evals 4–5 pass (Eval 5) → proceed. ✅
-(Eval 4 fails on a known data limitation, not a code defect — see notes.)
+(Eval 4 fails on a known data limitation, not a code defect - see notes.)
 
 ### Cross-category coverage (2026-06-14)
 The spec's evals are health-scoped (the showcase use case), so we verified the other
@@ -42,7 +45,7 @@ two categories don't have a blind spot:
   relevance is strong wherever the content exists (0.5–0.71), which re-confirms Eval
   4's health failure was missing side-effect data, not a retrieval defect.
 
-### Full validation harness — `npm run validate` (2026-06-15)
+### Full validation harness - `npm run validate` (2026-06-15)
 Reusable harness (`scripts/validate.ts`) run as a pre-Phase-4 quality gate. Result:
 **26 PASS, 0 FAIL, 2 WARN.**
 - **Data integrity (14 checks): all pass.** Counts (9/365/9/365); referential
@@ -51,15 +54,92 @@ Reusable harness (`scripts/validate.ts`) run as a pre-Phase-4 quality gate. Resu
   384-d; 3 products × 3 categories.
 - **Summarization (all 9 products):** Eval 3 9/9 exact; Eval 1 8/9 (1 WARN =
   Pilestone known FM-1); aspects sorted 9/9; FM-3 9/9; Eval 2 health 3/3.
-- **RAG (indicative — heuristic + non-deterministic):** Eval 4 beauty 5/5, fashion
+- **RAG (indicative - heuristic + non-deterministic):** Eval 4 beauty 5/5, fashion
   5/5, health 3/5 (WARN, data limit); Eval 5 hedging pass for health/fashion/beauty;
   FM-2 no fabrication (health, beauty).
 - **2 WARN = the two known/accepted limitations** (Pilestone FM-1 quotes; Eval 4
   side-effect data gap). No new defects.
-- **Harness lessons (logged):** auto-judging RAG is fuzzy — keyword hedge-detection
+- **Harness lessons (logged):** auto-judging RAG is fuzzy - keyword hedge-detection
   needed broadening ("no information" etc.), borderline-thin topics gave a mild FM-4
   signal (see model-behavior-log 2026-06-15), and temp 0.1 makes single RAG runs
   non-deterministic. Deterministic checks are exact; RAG checks are confirmed by hand.
+
+---
+
+## gpt-oss-120b re-run (2026-12-15)
+
+Summaries regenerated with `openai/gpt-oss-120b` on Groq (reasoning effort `low`),
+then `npm run validate`. Result: **24 PASS, 2 FAIL, 1 WARN** (27 checks).
+
+- **Data integrity:** all 14 checks pass.
+- **Eval 1 (quotes grounded): 7/9 by the strict substring check.** Two flags:
+  - Irish Moss (health): the quote is exact, but the review has an HTML `<br />`
+    where the model wrote a newline. That's a checker false positive.
+  - Blue light glasses (fashion): the model cut a clause from a quote and put
+    "..." in its place. The meaning holds, but it's not verbatim, so it counts as a
+    mild FM-1. Llama had the same habit on a different product (Pilestone), which
+    now passes.
+- **Evals 2 and 3, aspect order, FM-3:** all pass, 9/9 or 3/3.
+- **Eval 4:** beauty 5/5, fashion 5/5, health side effects 3/5 (same data gap as
+  before, logged as a WARN).
+- **Eval 5:** fashion and beauty hedge. The health check ("Is it worth the price?"
+  on Dentitox) fails the keyword match, but the answer is fine when you read it:
+  "One reviewer explicitly says it's 'a great buy' ... No other reviews comment on
+  cost or value." It names one reviewer and says no others discuss price. The check
+  only prints the first 90 characters and has no marker for "no other reviews". I
+  asked the question five more times (3 at low, 2 at medium): four answers had
+  that same shape, one said no review mentions price at all.
+- **FM-2:** no fabrication on the vegan and dishwasher-safe questions.
+
+One retrieval caveat from the Eval 5 check: the top 5 reviews retrieved for "worth
+the price?" were all positive, so the answer misses the 1-star "Save your money"
+reviews. That's a retrieval ranking issue, not a grounding one.
+
+### Reasoning effort: low vs medium
+
+`scripts/compare-effort.ts` asked 20 questions across all 9 products at both
+levels (raw output: [effort-comparison-2026-12-15.json](effort-comparison-2026-12-15.json)).
+One medium call hit Groq's free-tier rate limit, so 19 pairs are comparable. The
+stored file keeps the first 400 characters of each cited review; the script now
+saves the full citation objects for future runs.
+
+| | low | medium |
+|---|---|---|
+| Completion tokens per answer (mean) | 120 | 277 |
+| Median latency | 6.1 s | 7.3 s |
+| Invented reviews or quotes | 0 | 0 |
+| Wrong "no other reviews" claims | 1 | 0 |
+| Correct "no evidence" answers on absent topics | 4/4 | 4/4 |
+
+Latency is noisy here because the free tier rate-limits and the SDK retries, so
+some low answers that took about 6 s were waiting, not thinking. Unthrottled low
+answers came back in 0.4 to 1.5 s.
+
+Every cited quote is a real review in both runs, and neither level invented a
+review or a quote. Low made one wrong claim, though: on Irish Moss side effects it
+said "No other reviews mention side effects directly," but medium cited a third
+review from the same retrieved set that warns about a blood pressure spike. Medium
+was more complete twice (that review, plus a reviewer who found the shoe heels
+hard to fit). It was also slightly
+wordier with hedges. Low was more complete once (it cited a third battery review that medium
+dropped). Both count "one reviewer" on the sensitive-gums question. I also asked
+Llama's problem question, "Is it gentle on sensitive teeth?", three times at low:
+all three answers said "one reviewer" and cited one review, where Llama said
+"multiple reviewers."
+
+**Recommendation: keep `low`.** Medium costs about 2.3x the completion tokens. On
+this data that bought one fewer wrong absence claim in 19 questions. That's a real
+difference, but too small a sample to justify the cost yet. Worth re-checking with
+more absence-style questions.
+
+Three questions in the script were labeled wrong, and this PR fixes the labels in
+the script and in the stored results. Irish Moss "Does it cause side effects?" was
+marked `absent`, but 2 to 3 reviews do report brain fog and a blood pressure spike,
+and both levels cited them correctly. "How many sessions before you see results?"
+on the IPL device and "How long do the heels last?" were marked `answerable`, but no
+review gives a session count or a lifespan, and both levels said so. With the
+corrected labels there are 4 absent-topic questions, and both levels abstained on
+all of them.
 
 ---
 

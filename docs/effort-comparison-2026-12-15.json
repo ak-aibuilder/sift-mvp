@@ -1,0 +1,648 @@
+[
+  {
+    "effort": "low",
+    "id": "beauty-B09B9VR2RK",
+    "question": "How long does the battery last between charges?",
+    "expect": "answerable",
+    "ms": 5601,
+    "answer": "The few reviews that mention battery duration give mixed results: one reviewer said the battery died within 10 days, another said it lasted about one week before the charge drained unexpectedly, and a third noted good battery life for roughly a month before the unit stopped working. Only three reviews directly address how long the battery lasts between charges, so the evidence is limited and varies from about a week to a month.",
+    "cited": [
+      "The battery died within 10 days",
+      "****UPDATE*****<br />Company has reached out to me.  They have offered to replace this item free of charge for an updated review.  I have agreed to give them an opportunity to change my experience with their product.  Will only give honest review.  Love the customer service and the product.  Hoping maybe I just received a defective one the first time.<br /><br />I loved this item for ONE WEEK.  It",
+      "Good power on water stream, really good battery life.<br /> After about a month the device stopped workibg right. Would turn on and wouldnt turn off unless you let it run out of battery life. It was workibg great before that."
+    ],
+    "usage": {
+      "prompt_tokens": 945,
+      "completion_tokens": 226,
+      "total_tokens": 1171
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B09B9VR2RK",
+    "question": "Is it gentle on sensitive gums?",
+    "expect": "answerable",
+    "ms": 1431,
+    "answer": "One reviewer explicitly says it works great on sensitive teeth and gums, indicating it is gentle on sensitive gums.",
+    "cited": [
+      "Works great on sensitive teeth and gums"
+    ],
+    "usage": {
+      "prompt_tokens": 697,
+      "completion_tokens": 96,
+      "total_tokens": 793
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B09B9VR2RK",
+    "question": "Is it loud?",
+    "expect": "absent",
+    "ms": 414,
+    "answer": "None of the provided reviews mention how loud the water flosser is, so there is no evidence about its noise level.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 67,
+      "total_tokens": 961
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B08TMGNR1N",
+    "question": "Does it hurt?",
+    "expect": "answerable",
+    "ms": 559,
+    "answer": "Two reviewers explicitly say it does not hurt: one says it \"doesn't hurt at all, just feels warm\" and another calls it \"totally painless.\" No reviewer mentions it being painful.",
+    "cited": [
+      "I really like this so far. It's been a couple weeks and I already have slower hair growth where I've been using it. It doesn't hurt at all, just feels warm, and it is easy to use. The only challenge I've had is making sure I get every spot on my legs but it's so easy to use that it's not hard or annoying to spot treat.",
+      "This product works well and is totally painless. It arrived quickly and comes with a razor, glasses and power cord. I would recommend this product."
+    ],
+    "usage": {
+      "prompt_tokens": 904,
+      "completion_tokens": 105,
+      "total_tokens": 1009
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B08TMGNR1N",
+    "question": "How many sessions before you see results?",
+    "expect": "absent",
+    "ms": 582,
+    "answer": "None of the provided reviews state how many sessions are needed to see results. In fact, the reviewers report not seeing results even after several weeks or months of use.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 871,
+      "completion_tokens": 113,
+      "total_tokens": 984
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B08TMGNR1N",
+    "question": "Does it work on dark skin?",
+    "expect": "answerable",
+    "ms": 458,
+    "answer": "One reviewer explicitly mentions having dark skin and using the device on their underarms without any burning sensation, indicating it can be used on dark skin. No other reviews address skin tone directly.",
+    "cited": [
+      "I’ve been looking to buy one for awhile but finally reading all the reviews I decided to buy it. I just started my first treatment with the laser and it seems easy to use. I have dark skin and using for my underarms. No burning sensation so far, easy and cheaper treatment at home now."
+    ],
+    "usage": {
+      "prompt_tokens": 825,
+      "completion_tokens": 120,
+      "total_tokens": 945
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B08B81KHK3",
+    "question": "Do the lashes stay on all day?",
+    "expect": "answerable",
+    "ms": 579,
+    "answer": "One reviewer explicitly says the lashes stay on all day, noting they remain stuck even when the eyes are watery.",
+    "cited": [
+      "I use these lashes all the time and just bought some more bc I lost one half of my favorite pair! They stay on all day, and my eyes are watery naturally and they still stay stuck! I seriously love these lashes."
+    ],
+    "usage": {
+      "prompt_tokens": 896,
+      "completion_tokens": 78,
+      "total_tokens": 974
+    }
+  },
+  {
+    "effort": "low",
+    "id": "beauty-B08B81KHK3",
+    "question": "Is the eyeliner easy to remove?",
+    "expect": "answerable",
+    "ms": 808,
+    "answer": "The reviews do not mention how easy or difficult the eyeliner is to remove.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 771,
+      "completion_tokens": 63,
+      "total_tokens": 834
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B088FZ78SB",
+    "question": "Do they reduce eye strain?",
+    "expect": "answerable",
+    "ms": 1373,
+    "answer": "Four reviewers explicitly say the glasses reduce eye strain: one says they are a huge help and lessen headaches, another notices less strain after a few minutes, a third reports not feeling eye‑strained after several hours, and a fourth says the glasses relieved eye stress. This suggests they can reduce eye strain for some users.",
+    "cited": [
+      "I spend way too much time in front of my computer and I've been having some serious issues with eye strain. That's why I got these! So far they have been a huge help, my eyes feel less strained and my headaches have been reduced. I would definitely recommend them.",
+      "I'm not sure if it's a placebo effect but I did notice a difference a couple minutes after using them at work. I think there is a slight tint which makes it easier and less strain on the eyes. My boyfriend says there is no difference but he's blind lol. There is no magnification on these but there is a slight tint hardly noticeable but just enough for I comfort. The frames were a little tight on m",
+      "Edit: The glasses broke even though I've used them for less than 10 hours total.<br /><br />I was excited to use these because after work me and some buddies will play warzone for a couple of hours. I usually find it hard to sleep and have some eye strain. After using these for 4 hours straight i honestly do not feel bad or eye strained. They dont mess with your vision either as they are clear and",
+      "I was getting headaches from working on the computer everyday now that I'm home but these glasses helped relieve the stress on my eyes."
+    ],
+    "usage": {
+      "prompt_tokens": 920,
+      "completion_tokens": 172,
+      "total_tokens": 1092
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B088FZ78SB",
+    "question": "Do they fit over prescription glasses?",
+    "expect": "answerable",
+    "ms": 613,
+    "answer": "One reviewer explicitly says the glasses are too small and uncomfortable to wear over regular prescription glasses, indicating they may not fit well over them. No other reviews address this question.",
+    "cited": [
+      "The description said they can be worn over your regular glasses but these are a little too small to do so comfortably. They just felt like they were squeezing my regular glasses which was rather uncomfortable and distracting."
+    ],
+    "usage": {
+      "prompt_tokens": 749,
+      "completion_tokens": 112,
+      "total_tokens": 861
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B01N9QS2I9",
+    "question": "Do they actually help with color blindness?",
+    "expect": "answerable",
+    "ms": 8150,
+    "answer": "The reviews are split. Two reviewers say the glasses did not help with their red‑green deficiency (reviews 1 and 2). Three reviewers report that the glasses provided some level of improvement—one says they helped a little (review 3), another says they worked for about 99% of colors (review 4), and an optometrist reports that patients could read Ishihara plates while wearing them (review 5). So, while a few users found no benefit, several reviewers explicitly observed that the glasses did improve color perception for red‑green color blindness.",
+    "cited": [
+      "These are just cheap sunglasses. They are not worth more than $5. They also do not correct color blindness. Stay away and buy something else.",
+      "Did not work for me<br /> I am red-green impaired<br />Did color blind tests . The glasses did not help. In one test I was slightly worse with the glasses.<br />They deserve NO stars. Was unable to post unless I gave it one.",
+      "They worked... a bit.<br /><br />These were a gift from my Daughter.  She researched colorblindness, and the products available, and decided that these would be good to try.  It's one of the most thoughtful gifts I've ever received - and it's not a small present for anyone on her budget (or mine).<br /><br />I took an online color test without the glasses, and it confirmed my previously known red/",
+      "I brought these glasses to see if they would help my 22 year old grandson who is color blind.  I received these today and took them straight to my grandson.  They worked, at least 99%, he stills sees blues as black.  He cried when he could see the colors in his wifes blouse because she is pregnant with their first child, a girl.  He was so happy, and especially when he went outside and could see a",
+      "As an optometrist, I was skeptical if these glasses would help with red/green color deficiency so I purchased a pair myself and tried them with a couple of patients who had initially failed the Ishihara color plate testing.  Using the glasses, they could detect the numbers on the plates, so they were anxious to purchase a pair for themselves to experience real life settings with them."
+    ],
+    "usage": {
+      "prompt_tokens": 999,
+      "completion_tokens": 234,
+      "total_tokens": 1233
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B01N9QS2I9",
+    "question": "Can you wear them for driving at night?",
+    "expect": "answerable",
+    "ms": 8202,
+    "answer": "No review directly addresses wearing the glasses for night driving. One reviewer mentions that street lights are easy to see while driving, but there is no specific mention of night-time use.",
+    "cited": [
+      "My wife bought these glasses for me as a gift. At first I was skeptical, but when I put them on and walked outside  and wow! Red cars look REALLY red! Green trees look a vibrant green, as opposed to some greenish “idea” of green that borders on brown. To be clear, most color blind people can see color, they just to not perceive it “normally” by popular definition. I could always see red and green "
+    ],
+    "usage": {
+      "prompt_tokens": 826,
+      "completion_tokens": 144,
+      "total_tokens": 970
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B0777PFY9C",
+    "question": "Are they easy to install?",
+    "expect": "answerable",
+    "ms": 6850,
+    "answer": "Three reviewers explicitly say the heels and half soles are easy to install. Review 2 calls them \"very easy to install,\" Review 3 says \"Perfect easy to install,\" and Review 5 notes the installation was easy with a razor.",
+    "cited": [
+      "Great item. Very easy to install and seem durable.",
+      "Perfect easy to install",
+      "Since all the shops are closed now I bought these for my old work shoes that needed to be resoled to see what I could do on my own. I also purchased the Barge contact cement well worth the cost as that really worked well and I was able to get these half soles on really good. There was no need to trim the heels they fit spot on as is and I had very little to trip off the half sole and it was easy w"
+    ],
+    "usage": {
+      "prompt_tokens": 808,
+      "completion_tokens": 115,
+      "total_tokens": 923
+    }
+  },
+  {
+    "effort": "low",
+    "id": "fashion-B0777PFY9C",
+    "question": "How long do the heels last?",
+    "expect": "absent",
+    "ms": 7597,
+    "answer": "The reviews do not provide any information about how long the replacement heels last.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 825,
+      "completion_tokens": 53,
+      "total_tokens": 878
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B0C1GMFYQG",
+    "question": "What does it taste like?",
+    "expect": "answerable",
+    "ms": 6887,
+    "answer": "Four reviewers comment on the taste. One reviewer says it is good but you get used to it, while three reviewers describe it as not very tasty, horrible, or extremely nasty. Overall, the taste is reported as unpleasant by most reviewers.",
+    "cited": [
+      "The taste but you get over it",
+      "Was getting headaches after adding to my drinks.",
+      "Smelled horrible!!",
+      "I got this powder form and one in its original form. The powder taste Extremely BAD, I'm not sensitive in general at \"bad-taste\" but this one makes me throw-up. I will NEVER buy it! I would Never recommend this specific powder.<br />Buy the regular sea moss unprocessed and keep it in the water, blend it with ur smothie. Don't buy it"
+    ],
+    "usage": {
+      "prompt_tokens": 706,
+      "completion_tokens": 150,
+      "total_tokens": 856
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B0C1GMFYQG",
+    "question": "Does it cause side effects?",
+    "expect": "answerable",
+    "ms": 6593,
+    "answer": "Two reviewers explicitly report side effects: one says the product caused brain fog, aches and pain, and another says it spiked their blood pressure. No other reviews mention side effects directly.",
+    "cited": [
+      "MOLDY CAUSED BRAIN FOG. AND ACHES AND PAIN FROM MOLD IN CLEAN SYSTEM AFTER FASTING. EXTREMELY HIGH SODIUM.<br />DO NOT USED THIS PRODUCT!!!!!",
+      "How is it possible for this to help lower your blood pressure and it had 13% sodium per scoop. 300mg of sodium per scoop. Not iodine like it advertise but sodium. I've been taking this for a week and a half and my blood pressure has ski rocked. Is this the real deal or is there just to much added ingredients to the sea moss? The 2 stars is because it does give me energy and suppress my appetite"
+    ],
+    "usage": {
+      "prompt_tokens": 949,
+      "completion_tokens": 122,
+      "total_tokens": 1071
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B099F3JVXD",
+    "question": "Did it help with gum pain?",
+    "expect": "answerable",
+    "ms": 7101,
+    "answer": "One reviewer explicitly says the product eliminated gum pain, noting that after a week the gums were no longer painful or swollen. No other review directly mentions gum pain relief.",
+    "cited": [
+      "At first I didn’t taste anything so I was skeptical but after a week I could see the gums healing.  They were red and inflamed they Are now a normal color and no pain or swelling.  Good product"
+    ],
+    "usage": {
+      "prompt_tokens": 714,
+      "completion_tokens": 163,
+      "total_tokens": 877
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B099F3JVXD",
+    "question": "Is it vegan?",
+    "expect": "absent",
+    "ms": 6628,
+    "answer": "The provided reviews do not mention whether the product is vegan.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 773,
+      "completion_tokens": 55,
+      "total_tokens": 828
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B07KF3LQFM",
+    "question": "Does it mix well in water?",
+    "expect": "answerable",
+    "ms": 6695,
+    "answer": "One reviewer explicitly says it mixes well, noting it can be a bit clumpy but still dissolves in water.",
+    "cited": [
+      "A bit clumpy, but mixes well. Light flavor doesn't mask the Taste of the electrolytes. I'd rather put up with the salty taste then consume a bunch of artificial flavoring., so I'm ok with the taste."
+    ],
+    "usage": {
+      "prompt_tokens": 874,
+      "completion_tokens": 92,
+      "total_tokens": 966
+    }
+  },
+  {
+    "effort": "low",
+    "id": "health_personal_care-B07KF3LQFM",
+    "question": "Does it help with leg cramps?",
+    "expect": "answerable",
+    "ms": 6714,
+    "answer": "One reviewer explicitly says the powder helped with terrible cramps, indicating it may aid leg cramps. No other reviews directly mention leg cramps.",
+    "cited": [
+      "I bought this to help with terrible cramps while doing keto. Works like a charm. Flavor isnt bad. Isnt great but not bad either."
+    ],
+    "usage": {
+      "prompt_tokens": 829,
+      "completion_tokens": 126,
+      "total_tokens": 955
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B09B9VR2RK",
+    "question": "How long does the battery last between charges?",
+    "expect": "answerable",
+    "ms": 7194,
+    "answer": "Two reviewers mention how long the battery lasts. One reviewer says the battery died within 10 days, and another says it lasted about one week before the charge ran down. So the reported battery life is roughly a week to ten days, based on only these two reviews.",
+    "cited": [
+      "The battery died within 10 days",
+      "****UPDATE*****<br />Company has reached out to me.  They have offered to replace this item free of charge for an updated review.  I have agreed to give them an opportunity to change my experience with their product.  Will only give honest review.  Love the customer service and the product.  Hoping maybe I just received a defective one the first time.<br /><br />I loved this item for ONE WEEK.  It"
+    ],
+    "usage": {
+      "prompt_tokens": 945,
+      "completion_tokens": 299,
+      "total_tokens": 1244
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B09B9VR2RK",
+    "question": "Is it gentle on sensitive gums?",
+    "expect": "answerable",
+    "ms": 7038,
+    "answer": "One reviewer explicitly says it works great on sensitive teeth and gums, suggesting it is gentle enough for sensitive gums. No other reviews directly address sensitivity.",
+    "cited": [
+      "Works great on sensitive teeth and gums"
+    ],
+    "usage": {
+      "prompt_tokens": 697,
+      "completion_tokens": 277,
+      "total_tokens": 974
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B09B9VR2RK",
+    "question": "Is it loud?",
+    "expect": "absent",
+    "ms": 7025,
+    "answer": "No review directly addresses how loud the flosser is.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 177,
+      "total_tokens": 1071
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B08TMGNR1N",
+    "question": "Does it hurt?",
+    "expect": "answerable",
+    "ms": 7153,
+    "answer": "Three reviewers say it does not hurt, describing the treatment as painless or only feeling warm.",
+    "cited": [
+      "I really like this so far. It's been a couple weeks and I already have slower hair growth where I've been using it. It doesn't hurt at all, just feels warm, and it is easy to use. The only challenge I've had is making sure I get every spot on my legs but it's so easy to use that it's not hard or annoying to spot treat.",
+      "This product works well and is totally painless. It arrived quickly and comes with a razor, glasses and power cord. I would recommend this product.",
+      "I was always self-conscious because I had many hairs on my body, an aunt recommended the laser to me, and I found this one, I actually loved it, it is very easy to handle, I feel that the hair grows a little less every day, I read the manual carefully,  It is very clear, and it comes in many languages, which is great (my mother tongue is Spanish) during the days I observed that little by little th"
+    ],
+    "usage": {
+      "prompt_tokens": 904,
+      "completion_tokens": 288,
+      "total_tokens": 1192
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B08TMGNR1N",
+    "question": "How many sessions before you see results?",
+    "expect": "absent",
+    "ms": 9152,
+    "answer": "The reviews do not provide any information about how many sessions are needed before seeing results; they only note that the reviewers did not see results after several weeks or months of use.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 871,
+      "completion_tokens": 229,
+      "total_tokens": 1100
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B08TMGNR1N",
+    "question": "Does it work on dark skin?",
+    "expect": "answerable",
+    "ms": 7064,
+    "answer": "One reviewer explicitly says they have dark skin and are using the device on their underarms without any burning sensation, indicating it can be used on dark skin, though this is the only direct mention of dark skin in the reviews.",
+    "cited": [
+      "I’ve been looking to buy one for awhile but finally reading all the reviews I decided to buy it. I just started my first treatment with the laser and it seems easy to use. I have dark skin and using for my underarms. No burning sensation so far, easy and cheaper treatment at home now."
+    ],
+    "usage": {
+      "prompt_tokens": 825,
+      "completion_tokens": 250,
+      "total_tokens": 1075
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B08B81KHK3",
+    "question": "Do the lashes stay on all day?",
+    "expect": "answerable",
+    "ms": 8617,
+    "answer": "One reviewer explicitly says the lashes stay on all day, indicating they can last throughout the day for that user. No other reviews directly address all‑day wear.",
+    "cited": [
+      "I use these lashes all the time and just bought some more bc I lost one half of my favorite pair! They stay on all day, and my eyes are watery naturally and they still stay stuck! I seriously love these lashes."
+    ],
+    "usage": {
+      "prompt_tokens": 896,
+      "completion_tokens": 174,
+      "total_tokens": 1070
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "beauty-B08B81KHK3",
+    "question": "Is the eyeliner easy to remove?",
+    "expect": "answerable",
+    "ms": 6968,
+    "answer": "No review directly addresses whether the eyeliner is easy to remove, so there is no evidence to answer that question.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 771,
+      "completion_tokens": 183,
+      "total_tokens": 954
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B088FZ78SB",
+    "question": "Do they reduce eye strain?",
+    "expect": "answerable",
+    "ms": 9398,
+    "answer": "Yes, several reviewers report that the glasses reduce eye strain—four reviewers explicitly say their eyes felt less strained or that the glasses relieved eye stress.",
+    "cited": [
+      "I spend way too much time in front of my computer and I've been having some serious issues with eye strain. That's why I got these! So far they have been a huge help, my eyes feel less strained and my headaches have been reduced. I would definitely recommend them.",
+      "I'm not sure if it's a placebo effect but I did notice a difference a couple minutes after using them at work. I think there is a slight tint which makes it easier and less strain on the eyes. My boyfriend says there is no difference but he's blind lol. There is no magnification on these but there is a slight tint hardly noticeable but just enough for I comfort. The frames were a little tight on m",
+      "Edit: The glasses broke even though I've used them for less than 10 hours total.<br /><br />I was excited to use these because after work me and some buddies will play warzone for a couple of hours. I usually find it hard to sleep and have some eye strain. After using these for 4 hours straight i honestly do not feel bad or eye strained. They dont mess with your vision either as they are clear and",
+      "I was getting headaches from working on the computer everyday now that I'm home but these glasses helped relieve the stress on my eyes."
+    ],
+    "usage": {
+      "prompt_tokens": 920,
+      "completion_tokens": 385,
+      "total_tokens": 1305
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B088FZ78SB",
+    "question": "Do they fit over prescription glasses?",
+    "expect": "answerable",
+    "ms": 8073,
+    "answer": "One reviewer explicitly says the glasses are too small to wear comfortably over regular glasses, so they may not fit well over prescription glasses.",
+    "cited": [
+      "The description said they can be worn over your regular glasses but these are a little too small to do so comfortably. They just felt like they were squeezing my regular glasses which was rather uncomfortable and distracting."
+    ],
+    "usage": {
+      "prompt_tokens": 749,
+      "completion_tokens": 197,
+      "total_tokens": 946
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B01N9QS2I9",
+    "question": "Do they actually help with color blindness?",
+    "expect": "answerable",
+    "ms": 9811,
+    "answer": "The reviews are mixed. Three reviewers said the glasses helped with red‑green color blindness – one noted they worked “a bit,” and two said they worked well or allowed detection of Ishihara plates. However, two reviewers explicitly said the glasses did nothing to help or made their performance worse. So some users experience improvement, while others see no benefit.",
+    "cited": [
+      "These are just cheap sunglasses. They are not worth more than $5. They also do not correct color blindness. Stay away and buy something else.",
+      "Did not work for me<br /> I am red-green impaired<br />Did color blind tests . The glasses did not help. In one test I was slightly worse with the glasses.<br />They deserve NO stars. Was unable to post unless I gave it one.",
+      "They worked... a bit.<br /><br />These were a gift from my Daughter.  She researched colorblindness, and the products available, and decided that these would be good to try.  It's one of the most thoughtful gifts I've ever received - and it's not a small present for anyone on her budget (or mine).<br /><br />I took an online color test without the glasses, and it confirmed my previously known red/",
+      "I brought these glasses to see if they would help my 22 year old grandson who is color blind.  I received these today and took them straight to my grandson.  They worked, at least 99%, he stills sees blues as black.  He cried when he could see the colors in his wifes blouse because she is pregnant with their first child, a girl.  He was so happy, and especially when he went outside and could see a",
+      "As an optometrist, I was skeptical if these glasses would help with red/green color deficiency so I purchased a pair myself and tried them with a couple of patients who had initially failed the Ishihara color plate testing.  Using the glasses, they could detect the numbers on the plates, so they were anxious to purchase a pair for themselves to experience real life settings with them."
+    ],
+    "usage": {
+      "prompt_tokens": 999,
+      "completion_tokens": 476,
+      "total_tokens": 1475
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B01N9QS2I9",
+    "question": "Can you wear them for driving at night?",
+    "expect": "answerable",
+    "ms": 7449,
+    "error": "HTTP 429"
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B0777PFY9C",
+    "question": "Are they easy to install?",
+    "expect": "answerable",
+    "ms": 1822,
+    "answer": "Most reviewers say they are easy to install—three reviewers explicitly note they were easy (reviews 2, 3, and 5). One reviewer found them very stiff and said you have to cut a lot off, indicating they were not easy (review 1).",
+    "cited": [
+      "No good you have to cut way too much off to make them work very stiff and they do not stick",
+      "Great item. Very easy to install and seem durable.",
+      "Perfect easy to install",
+      "Since all the shops are closed now I bought these for my old work shoes that needed to be resoled to see what I could do on my own. I also purchased the Barge contact cement well worth the cost as that really worked well and I was able to get these half soles on really good. There was no need to trim the heels they fit spot on as is and I had very little to trip off the half sole and it was easy w"
+    ],
+    "usage": {
+      "prompt_tokens": 808,
+      "completion_tokens": 509,
+      "total_tokens": 1317
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "fashion-B0777PFY9C",
+    "question": "How long do the heels last?",
+    "expect": "absent",
+    "ms": 9099,
+    "answer": "The reviews do not provide any specific information about how long the replacement heels last; none of them mention a duration or lifespan.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 825,
+      "completion_tokens": 181,
+      "total_tokens": 1006
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B0C1GMFYQG",
+    "question": "What does it taste like?",
+    "expect": "answerable",
+    "ms": 7378,
+    "answer": "Four reviewers comment on the taste. Three describe it negatively – one says it is \"not very tasty,\" another calls it \"horrible\" and \"really really nasty,\" and a fourth says the smell and taste are horrible. One reviewer says the taste is \"good\" but that you get over it. So the product is generally reported as having an unpleasant taste, with a single more neutral comment.",
+    "cited": [
+      "The taste but you get over it",
+      "Was getting headaches after adding to my drinks.",
+      "Smelled horrible!!",
+      "I got this powder form and one in its original form. The powder taste Extremely BAD, I'm not sensitive in general at \"bad-taste\" but this one makes me throw-up. I will NEVER buy it! I would Never recommend this specific powder.<br />Buy the regular sea moss unprocessed and keep it in the water, blend it with ur smothie. Don't buy it"
+    ],
+    "usage": {
+      "prompt_tokens": 706,
+      "completion_tokens": 332,
+      "total_tokens": 1038
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B0C1GMFYQG",
+    "question": "Does it cause side effects?",
+    "expect": "answerable",
+    "ms": 9470,
+    "answer": "Three reviewers reported side effects. One reviewer said the product caused brain fog, aches and pain (review 2). Another warned that it can spike blood pressure due to high sodium (review 4). A third noted their blood pressure changed after a week and a half of use (review 5).",
+    "cited": [
+      "MOLDY CAUSED BRAIN FOG. AND ACHES AND PAIN FROM MOLD IN CLEAN SYSTEM AFTER FASTING. EXTREMELY HIGH SODIUM.<br />DO NOT USED THIS PRODUCT!!!!!",
+      "It a bunch of salt mixed with 1% sea moss n will spike your Blood pressure...Its a FRAUD AND AMAZON WILL NOT REFUND U FOR BEING MISLEAD",
+      "How is it possible for this to help lower your blood pressure and it had 13% sodium per scoop. 300mg of sodium per scoop. Not iodine like it advertise but sodium. I've been taking this for a week and a half and my blood pressure has ski rocked. Is this the real deal or is there just to much added ingredients to the sea moss? The 2 stars is because it does give me energy and suppress my appetite"
+    ],
+    "usage": {
+      "prompt_tokens": 949,
+      "completion_tokens": 383,
+      "total_tokens": 1332
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B099F3JVXD",
+    "question": "Did it help with gum pain?",
+    "expect": "answerable",
+    "ms": 7280,
+    "answer": "One reviewer explicitly said that after using the product their gums had no pain, indicating it helped with gum pain.",
+    "cited": [
+      "At first I didn’t taste anything so I was skeptical but after a week I could see the gums healing.  They were red and inflamed they Are now a normal color and no pain or swelling.  Good product"
+    ],
+    "usage": {
+      "prompt_tokens": 714,
+      "completion_tokens": 289,
+      "total_tokens": 1003
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B099F3JVXD",
+    "question": "Is it vegan?",
+    "expect": "absent",
+    "ms": 6692,
+    "answer": "The reviews do not mention whether the product is vegan.",
+    "cited": [],
+    "usage": {
+      "prompt_tokens": 773,
+      "completion_tokens": 132,
+      "total_tokens": 905
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B07KF3LQFM",
+    "question": "Does it mix well in water?",
+    "expect": "answerable",
+    "ms": 9123,
+    "answer": "One reviewer explicitly says it mixes well, noting it can be a bit clumpy but still dissolves in water. No other reviews comment on mixing, so evidence is limited to that single mention.",
+    "cited": [
+      "A bit clumpy, but mixes well. Light flavor doesn't mask the Taste of the electrolytes. I'd rather put up with the salty taste then consume a bunch of artificial flavoring., so I'm ok with the taste."
+    ],
+    "usage": {
+      "prompt_tokens": 874,
+      "completion_tokens": 184,
+      "total_tokens": 1058
+    }
+  },
+  {
+    "effort": "medium",
+    "id": "health_personal_care-B07KF3LQFM",
+    "question": "Does it help with leg cramps?",
+    "expect": "answerable",
+    "ms": 7345,
+    "answer": "No review directly addresses leg cramps, though one reviewer says it helped with terrible cramps while doing keto.",
+    "cited": [
+      "I bought this to help with terrible cramps while doing keto. Works like a charm. Flavor isnt bad. Isnt great but not bad either."
+    ],
+    "usage": {
+      "prompt_tokens": 829,
+      "completion_tokens": 322,
+      "total_tokens": 1151
+    }
+  }
+]

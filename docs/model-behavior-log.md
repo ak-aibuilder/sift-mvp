@@ -33,6 +33,38 @@ with the matching FM when applicable.
 
 ## Entries
 
+### 2026-12-15 - FM-1 (mild) on gpt-oss-120b: one elided quote
+- **Phase/Step:** gpt-oss-120b re-run, `generate:summaries`
+- **Product:** fashion-B088FZ78SB (blue light glasses)
+- **FM:** FM-1
+- **What happened:** a durability quote dropped the clause "for something they
+  didn't do," and put "..." in its place. Everything else in the quote is verbatim.
+- **Fix / response:** accepted as a known mild case, like the earlier Pilestone
+  quotes on Llama (Pilestone is now clean). A prompt line forbidding "..." inside
+  quotes is the obvious next fix if it recurs.
+
+### 2026-12-15 - Grounding check false positive: `<br />` vs newline
+- **Phase/Step:** gpt-oss-120b re-run, `generate:summaries` and `validate`
+- **Product:** health_personal_care-B0C1GMFYQG (Irish Moss)
+- **FM:** n/a (checker issue, not the model)
+- **What happened:** the quote "I like having it delivered to the house / And at a
+  good price" is exact, but the review stores the line break as `<br />` and the
+  model wrote a newline, so the substring check fails.
+- **Fix / response:** none yet. Normalizing `<br />` to a newline before the
+  substring check would clear it.
+
+### 2026-12-15 - Eval 5 keyword check misses a correct hedge
+- **Phase/Step:** gpt-oss-120b re-run, `validate`
+- **Product:** health_personal_care-B099F3JVXD (Dentitox), "Is it worth the price?"
+- **FM:** FM-4 not observed
+- **What happened:** the answer says one reviewer called it "a great buy" and that
+  no other reviews discuss cost. That's a proper hedge, but none of the HEDGE_MARKERS
+  match "no other reviews", so the check fails. Five repeat runs gave the same
+  shape four times and "no review mentions price" once.
+- **Fix / response:** judged a pass by hand. Retrieval is the real weak spot here:
+  the top 5 reviews were all positive and left out the 1-star "Save your money"
+  reviews.
+
 ### 2026-06-14 — FM-5 OBSERVED: model fabricates star distributions (sums right, counts wrong)
 - **Phase/Step:** Phase 2, Step 8 (generate-summaries, llama-3.1-8b-instant)
 - **FM:** FM-5 (predicted — occurred, in a subtle form)
