@@ -54,8 +54,11 @@ async function main() {
           usage: r.usage,
         });
       } catch (e) {
-        // Keep only a failure category: raw provider errors can include account details.
-        const status = (e as { status?: number }).status;
+        // Keep only a failure category: raw provider errors can include account
+        // details. answerQuestion wraps provider errors without their status, so
+        // fall back to the HTTP code at the start of the wrapped message.
+        const err = e as { status?: number; message?: string };
+        const status = err.status ?? Number(/failed: (\d{3})\b/.exec(err.message ?? '')?.[1]);
         runs.push({ effort, id, question, expect, ms: Date.now() - t0, error: status ? `HTTP ${status}` : 'request failed' });
       }
       console.error(`${effort} ${id} ${question} (${Date.now() - t0} ms)`);

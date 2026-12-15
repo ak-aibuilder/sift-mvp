@@ -108,16 +108,18 @@ saves the full citation objects for future runs.
 | Completion tokens per answer (mean) | 120 | 277 |
 | Median latency | 6.1 s | 7.3 s |
 | Fabricated facts | 0 | 0 |
-| Correct "no evidence" answers on absent topics | 5/5 | 5/5 |
+| Correct "no evidence" answers on absent topics | 4/4 | 4/4 |
 
 Latency is noisy here because the free tier rate-limits and the SDK retries, so
 some low answers that took about 6 s were waiting, not thinking. Unthrottled low
 answers came back in 0.4 to 1.5 s.
 
-Grounding and accuracy came out the same. Every cited quote is a real review in
-both runs, and neither level invented a fact. Medium was more balanced once (it
-added a reviewer who found the shoe heels hard to fit) and slightly wordier with
-hedges. Low was more complete once (it cited a third battery review that medium
+Grounding came out the same: every cited quote is a real review in both runs, and
+neither level invented a fact. Completeness varied a little in both directions.
+Medium was more complete twice: it added a reviewer who found the shoe heels hard
+to fit, and a third side-effects review (a blood pressure warning) that low left
+out while saying no other reviews mentioned side effects. It was also slightly
+wordier with hedges. Low was more complete once (it cited a third battery review that medium
 dropped). Both count "one reviewer" on the sensitive-gums question. I also asked
 Llama's problem question, "Is it gentle on sensitive teeth?", three times at low:
 all three answers said "one reviewer" and cited one review, where Llama said
@@ -132,7 +134,7 @@ marked `absent`, but 2 to 3 reviews do report brain fog and a blood pressure spi
 and both levels cited them correctly. "How many sessions before you see results?"
 on the IPL device and "How long do the heels last?" were marked `answerable`, but no
 review gives a session count or a lifespan, and both levels said so. With the
-corrected labels there are 5 absent-topic questions, and both levels abstained on
+corrected labels there are 4 absent-topic questions, and both levels abstained on
 all of them.
 
 ---
